@@ -96,42 +96,42 @@
     }
 
     #top-nav {
-      position: fixed; top: 0.75rem; left: 50%;
+      position: fixed; top: 0.7rem; left: 50%;
       transform: translateX(-50%) translateY(-130%);
-      width: min(880px, calc(100% - 1.5rem));
+      width: min(640px, calc(100% - 1.5rem));
       z-index: 80;
       display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
-      padding: 0.6rem 1.35rem;
+      padding: 0.45rem 1.15rem;
       border-radius: var(--radius-pill);
-      background: rgba(58, 8, 20, 0.9);
-      border: 1px solid rgba(232, 202, 130, 0.42);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      box-shadow: 0 12px 32px rgba(20, 4, 8, 0.36);
+      background: rgba(20, 4, 8, 0.28);
+      border: 1px solid rgba(232, 202, 130, 0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
       opacity: 0;
     }
     #top-nav.visible { transform: translateX(-50%) translateY(0); opacity: 1; }
 
     .nav-brand {
-      display: flex; align-items: center; gap: 0.55rem;
-      color: var(--gold-light); font-family: var(--font-display);
-      font-size: 0.92rem; letter-spacing: 0.14em; font-weight: 600; white-space: nowrap;
+      display: flex; align-items: center; gap: 0.45rem;
+      color: rgba(247, 234, 200, 0.88); font-family: var(--font-display);
+      font-size: 0.78rem; letter-spacing: 0.14em; font-weight: 500; white-space: nowrap;
     }
     .nav-links {
-      display: none; align-items: center; gap: 1.5rem;
-      color: rgba(250, 245, 236, 0.86); font-size: 0.74rem;
+      display: flex; align-items: center; gap: 1.1rem;
+      color: rgba(250, 245, 236, 0.72); font-size: 0.68rem;
       letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500;
     }
     .nav-links a:hover { color: var(--gold-light); }
-    @media (min-width: 680px) { .nav-links { display: flex; } }
 
     .nav-rsvp-pill {
-      padding: 0.35rem 1rem; border-radius: var(--radius-pill);
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      color: var(--maroon-deep); font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold-light); font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 0.22rem 0.65rem; border-radius: var(--radius-pill);
+      border: 1px solid rgba(232, 202, 130, 0.32);
+      transition: background 0.2s ease;
     }
+    .nav-rsvp-pill:hover { background: rgba(232, 202, 130, 0.14); }
 
     #petals-canvas {
       position: fixed; inset: 0; width: 100vw; height: 100vh;
@@ -139,68 +139,104 @@
     }
 
     /* =========================================================================
-       TRUE 3D PERSPECTIVE PALACE DOORS & ROTATING WAX SEAL ENTRY
+       3D POSTCARD ENVELOPE ENTRY (FLIP + FLAP OPEN + CARD SLIDE UP)
        ========================================================================= */
     #curtain-overlay {
       position: fixed; inset: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 35%, var(--maroon) 0%, var(--maroon-deep) 88%);
       perspective: 1800px;
-      overflow: hidden;
-      transition: visibility 0s linear 1.35s;
+      padding: 1.25rem;
+      transition: opacity 0.75s ease 1.15s, visibility 0s linear 1.9s;
     }
-    #curtain-overlay.opened { visibility: hidden; pointer-events: none; }
+    #curtain-overlay.opened { opacity: 0; visibility: hidden; pointer-events: none; }
 
-    .curtain-panel {
-      position: absolute; top: 0; bottom: 0; width: 50.2%;
-      background:
-        repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0px, rgba(255, 255, 255, 0.03) 40px, rgba(0, 0, 0, 0.2) 80px),
-        radial-gradient(circle at center, var(--maroon) 0%, var(--maroon-deep) 88%);
-      transition: transform 1.35s cubic-bezier(0.77, 0, 0.175, 1), opacity 1.1s ease 0.25s;
+    .postcard-stage {
+      position: relative;
+      width: min(410px, 94vw);
+      height: 300px;
+      perspective: 1600px;
+      margin: 0.85rem auto;
+    }
+    .postcard-envelope {
+      position: relative;
+      width: 100%; height: 100%;
       transform-style: preserve-3d;
-      backface-visibility: hidden;
-      z-index: 1;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease 0.95s;
     }
-    .curtain-left {
-      left: 0; transform-origin: left center;
-      border-right: 3px solid rgba(232, 202, 130, 0.72);
-      box-shadow: inset -35px 0 80px rgba(0, 0, 0, 0.55);
-    }
-    .curtain-right {
-      right: 0; transform-origin: right center;
-      border-left: 3px solid rgba(232, 202, 130, 0.72);
-      box-shadow: inset 35px 0 80px rgba(0, 0, 0, 0.55);
-    }
-    .curtain-left::after, .curtain-right::after {
-      content: ''; position: absolute; top: 24px; bottom: 24px; width: 14px;
-      border: 1px solid rgba(232, 202, 130, 0.35);
-    }
-    .curtain-left::after { right: 14px; }
-    .curtain-right::after { left: 14px; }
-
-    /* 3D Door Swing Open */
-    #curtain-overlay.opened .curtain-left { transform: rotateY(-108deg) translateX(-12%); opacity: 0; }
-    #curtain-overlay.opened .curtain-right { transform: rotateY(108deg) translateX(12%); opacity: 0; }
-
-    .curtain-content {
-      position: relative; z-index: 2; text-align: center; color: var(--ivory);
-      padding: 2.3rem 1.75rem; max-width: 470px; width: 92%;
-      border-radius: 180px 180px 26px 26px;
-      background: radial-gradient(circle at 50% 25%, var(--maroon) 0%, var(--maroon-deep) 92%);
-      border: 1.5px solid rgba(232, 202, 130, 0.58);
-      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72), inset 0 0 0 7px rgba(232, 202, 130, 0.1);
-      backdrop-filter: blur(10px);
-      transform-style: preserve-3d;
-      animation: curtainPopIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      transition: opacity 0.6s ease, transform 0.75s ease;
-    }
-    @keyframes curtainPopIn {
-      0% { opacity: 0; transform: perspective(1200px) translateY(38px) scale(0.78) rotateX(14deg); }
-      65% { opacity: 1; transform: perspective(1200px) translateY(-6px) scale(1.03) rotateX(-2deg); }
-      100% { opacity: 1; transform: perspective(1200px) translateY(0) scale(1) rotateX(0deg); }
-    }
-    #curtain-overlay.opened .curtain-content {
+    #curtain-overlay.opened .postcard-envelope {
+      transform: rotateY(180deg) translateY(55px);
       opacity: 0;
-      transform: translateZ(140px) scale(1.1);
+    }
+    .postcard-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      background: radial-gradient(circle at 30% 20%, var(--maroon-soft), var(--maroon-deep));
+      border: 1.5px solid rgba(232, 202, 130, 0.65);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55), inset 0 0 0 6px rgba(232, 202, 130, 0.1);
+      padding: 1.25rem 1.35rem;
+      color: var(--ivory);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .postcard-back {
+      transform: rotateY(180deg);
+      background: radial-gradient(circle at 50% 60%, var(--maroon), var(--maroon-deep));
+    }
+    .postcard-flap {
+      position: absolute; top: 0; left: 0; right: 0; height: 135px;
+      background: linear-gradient(180deg, rgba(232, 202, 130, 0.24), rgba(58, 8, 20, 0.85));
+      border-bottom: 1.5px solid rgba(232, 202, 130, 0.55);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+    }
+    #curtain-overlay.opened .postcard-flap {
+      transform: rotateX(-165deg);
+    }
+    .postcard-top-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem;
+    }
+    .postcard-return {
+      text-align: left; font-size: 0.66rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold-pale); line-height: 1.45;
+    }
+    .kalash-stamp {
+      width: 56px; height: 64px; flex-shrink: 0;
+      background: linear-gradient(135deg, #1E4D3B, #0E2E22);
+      border: 2px dashed rgba(255, 255, 255, 0.85);
+      border-radius: 4px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: var(--gold-light);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transform: rotate(3deg);
+    }
+    .postcard-to-block {
+      text-align: center;
+      padding: 0.75rem 0;
+      border-top: 1px solid rgba(232, 202, 130, 0.28);
+      border-bottom: 1px solid rgba(232, 202, 130, 0.28);
+    }
+    .postcard-rising-card {
+      position: absolute;
+      left: 8%; right: 8%; top: 18%; height: 72%;
+      border-radius: 14px;
+      background: linear-gradient(180deg, var(--ivory-card), var(--ivory-warm));
+      border: 1.5px solid var(--gold);
+      color: var(--maroon-deep);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      transform: translateY(30px) scale(0.85);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.55s, opacity 0.4s ease 0.55s;
+      pointer-events: none;
+      z-index: 5;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+    }
+    #curtain-overlay.opened .postcard-rising-card {
+      opacity: 1;
+      transform: translateY(-95px) scale(1.06);
     }
     .curtain-theme-bar {
       display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.45rem;
@@ -807,60 +843,73 @@
       color: var(--maroon); font-size: 0.84rem; font-weight: 600; text-align: center;
     }
 
-    /* Mobile-First Interactive Lifafa (Envelope) 1-by-1 Card-Popping Deck */
-    .lifafa-stage {
-      max-width: 440px;
-      margin: 0 auto 2.5rem;
-      text-align: center;
-      perspective: 1200px;
-    }
-    .lifafa-envelope {
+    /* =========================================================================
+       LOOPING 3D STACKED EVENT CARD DECK (POP ON TOP OF EACH OTHER ON CLICK)
+       ========================================================================= */
+    .card-deck-wrap {
       position: relative;
-      width: 100%;
-      padding: 1.8rem 1.25rem 1.45rem;
-      border-radius: 20px;
-      background: radial-gradient(circle at 50% 20%, var(--maroon-soft), var(--maroon-deep));
-      border: 1.5px solid rgba(232, 202, 130, 0.65);
-      box-shadow: 0 22px 46px -14px rgba(36, 4, 12, 0.48), inset 0 0 0 6px rgba(232, 202, 130, 0.08);
-      color: var(--ivory);
-      cursor: pointer;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      overflow: hidden;
+      max-width: 440px;
+      margin: 0 auto;
+      perspective: 1400px;
     }
-    .lifafa-envelope:active { transform: scale(0.97); }
-    .lifafa-flap {
-      position: absolute; top: 0; left: 0; right: 0; height: 54px;
-      background: linear-gradient(180deg, rgba(232, 202, 130, 0.18), transparent);
-      border-bottom: 1.5px dashed rgba(232, 202, 130, 0.42);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    .card-deck-stage {
+      position: relative;
+      height: 510px;
+      width: 100%;
+    }
+    .deck-card {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      transform-origin: center bottom;
+      user-select: none;
+    }
+    .deck-card.is-top {
+      z-index: 50;
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+      opacity: 1;
+    }
+    .deck-card.is-next-1 {
+      z-index: 40;
+      transform: translate3d(-8px, 12px, -30px) rotate(-3deg) scale(0.96);
+      opacity: 0.92;
       pointer-events: none;
     }
-    .lifafa-peek-stack {
-      display: flex; justify-content: center; align-items: flex-end; gap: 0.35rem;
-      margin: 0.65rem auto 0.9rem; height: 34px;
+    .deck-card.is-next-2 {
+      z-index: 30;
+      transform: translate3d(8px, 22px, -60px) rotate(3deg) scale(0.92);
+      opacity: 0.82;
+      pointer-events: none;
     }
-    .lifafa-peek-card {
-      width: 56px; height: 26px; border-radius: 7px 7px 0 0;
-      background: linear-gradient(135deg, var(--gold-pale), var(--gold));
-      border: 1px solid var(--maroon-deep);
-      box-shadow: 0 -3px 8px rgba(0,0,0,0.25);
-      transition: transform 0.35s ease, opacity 0.35s ease;
+    .deck-card.is-back {
+      z-index: 10;
+      transform: translate3d(0, 28px, -90px) scale(0.88);
+      opacity: 0;
+      pointer-events: none;
     }
-    .lifafa-peek-card.popped {
-      transform: translateY(-18px) scale(0.85);
-      opacity: 0.22;
+    .deck-card.popping-off {
+      z-index: 60;
+      transform: translate3d(0, -45px, 60px) rotate(6deg) scale(1.04);
+      opacity: 0;
     }
-    .lifafa-controls {
-      display: flex; align-items: center; justify-content: center; gap: 0.65rem;
-      margin-top: 0.9rem; flex-wrap: wrap;
+    .deck-nav-row {
+      display: flex; align-items: center; justify-content: center; gap: 1.15rem;
+      margin-top: 1.5rem;
     }
-    @keyframes popOutFromLifafa {
-      0% { opacity: 0; transform: perspective(900px) translateY(-48px) scale(0.86) rotateX(18deg); }
-      65% { opacity: 1; transform: perspective(900px) translateY(6px) scale(1.02) rotateX(-3deg); }
-      100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+    .deck-arrow-btn {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: var(--ivory-card); color: var(--maroon);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 700;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-    .event-card.pop-animate {
-      animation: popOutFromLifafa 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .deck-arrow-btn:hover { background: var(--gold-pale); transform: scale(1.06); }
+    .deck-counter {
+      font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600;
+      color: var(--maroon); min-width: 72px; text-align: center;
     }
 
     /* Live Colour Theme Studio Switcher */
@@ -993,49 +1042,60 @@
 
   <canvas id="petals-canvas" aria-hidden="true"></canvas>
 
-  <!-- ==================== 3D PALACE DOORS & WAX-SEAL ENTRY ==================== -->
+  <!-- ==================== 3D POSTCARD ENVELOPE ENTRY ==================== -->
   <div id="curtain-overlay" role="dialog" aria-label="Wedding Invitation Entry">
-    <div class="curtain-panel curtain-left"></div>
-    <div class="curtain-panel curtain-right"></div>
+    <p style="font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.35rem;" data-i18n="hero.auspicious">
+      Shubh Vivah · Wedding Invitation
+    </p>
 
-    <div class="curtain-content">
-      <svg class="curtain-mandala-bg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.7">
-        <circle cx="100" cy="100" r="94" stroke-dasharray="3 3" /><circle cx="100" cy="100" r="78" />
-        <circle cx="100" cy="100" r="60" stroke-dasharray="2 4" />
-        <path d="M100 6 L114 86 L194 100 L114 114 L100 194 L86 114 L6 100 L86 86 Z" />
-        <path d="M33 33 L90 90 L167 33 L110 90 L167 167 L110 110 L33 167 L90 110 Z" opacity="0.6" />
-      </svg>
-
-      <p style="color: var(--gold-light); font-size: 0.94rem; margin-bottom: 0.5rem;" data-i18n="hero.ganesh">|| Shri Ganeshaya Namah ||</p>
-
-      <div class="curtain-vip-box">
-        <p style="font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light);" data-i18n="curtain.preparedFor">
-          A Royal Invitation Exclusively For
-        </p>
-        <p class="guest-active-greeting font-serif" style="font-size: 1.35rem; font-weight: 600; color: var(--gold-pale); margin-top: 0.15rem;">
-          Dearest Family &amp; Friends,
-        </p>
-        <p class="guest-active-subline" style="font-size: 0.78rem; color: rgba(250,245,236,0.82); margin-top: 0.15rem;"></p>
+    <div class="postcard-stage">
+      <div class="postcard-rising-card">
+        <p style="font-size: 0.76rem; color: var(--maroon); font-weight: 600;" data-i18n="hero.ganesh">|| Shri Ganeshaya Namah ||</p>
+        <h2 class="font-serif" style="font-size: 1.65rem; color: var(--maroon-deep); margin: 0.35rem 0;" id="rising-couple-title">Jayesh &amp; Mittal</h2>
+        <p style="font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-dark);">14 – 15 February 2027 · Ahmedabad</p>
       </div>
 
-      <button id="wax-seal-open" class="wax-seal-btn" aria-label="Open Wedding Invitation">
-        <span class="wax-seal-inner" id="wax-seal-inner">
-          <span class="font-display" style="font-size: 1.5rem; font-weight: 700; line-height: 1;">J &amp; M</span>
-          <span style="font-size: 0.56rem; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; margin-top: 0.2rem;">#JayMit</span>
-        </span>
-      </button>
+      <div class="postcard-envelope" id="postcard-envelope">
+        <div class="postcard-face postcard-front">
+          <div class="postcard-top-row">
+            <div class="postcard-return">
+              <strong style="color: var(--gold-light); font-size: 0.74rem;" id="curtain-couple-title">Jayesh &amp; Mittal</strong><br />
+              AHMEDABAD · GUJARAT<br />INDIA
+            </div>
+            <div class="kalash-stamp">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 6h8M9 6l-1 4c-2 1.5-3 3.5-3 6a7 7 0 0014 0c0-2.5-1-4.5-3-6l-1-4"/><path d="M12 2v4"/></svg>
+              <span style="font-size: 0.48rem; letter-spacing: 0.1em; margin-top: 0.2rem;">15 FEB</span>
+            </div>
+          </div>
 
-      <h1 id="curtain-couple-title" class="font-serif gold-foil" style="font-size: 1.85rem; font-weight: 700;">Jayesh &amp; Mittal</h1>
-      <p id="curtain-date-line" class="font-serif" style="font-size: 1.08rem; font-style: italic; color: var(--gold-pale); margin: 0.2rem 0 0.9rem;">
-        14 – 15 February 2027 · Ahmedabad
-      </p>
+          <div class="postcard-to-block">
+            <p style="font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light);" data-i18n="curtain.preparedFor">
+              A Royal Invitation For
+            </p>
+            <p class="guest-active-greeting font-serif" style="font-size: 1.45rem; font-weight: 600; color: var(--gold-pale); margin-top: 0.15rem;">
+              Dearest Family &amp; Friends,
+            </p>
+            <p class="guest-active-subline" style="font-size: 0.76rem; color: rgba(250,245,236,0.82); margin-top: 0.15rem;"></p>
+          </div>
 
-      <button id="curtain-pill-open" class="open-cta-pill">
-        <span data-i18n="curtain.openBtn">Break Seal &amp; Open Doors</span>
-      </button>
+          <p id="curtain-date-line" class="font-serif" style="font-size: 0.96rem; font-style: italic; color: var(--gold-light); text-align: center;">
+            14 – 15 February 2027 · Ahmedabad
+          </p>
+        </div>
 
-      <div class="curtain-theme-bar" id="curtain-theme-bar" aria-label="Choose Colour Theme"></div>
+        <div class="postcard-face postcard-back">
+          <div class="postcard-flap"></div>
+        </div>
+      </div>
     </div>
+
+    <button id="wax-seal-open" class="open-cta-pill" style="margin-top: 0.65rem;">
+      <span data-i18n="curtain.openBtn">Tap to Open</span>
+    </button>
+    <span id="curtain-pill-open" style="display:none;"></span>
+    <span id="wax-seal-inner" style="display:none;"></span>
+
+    <div class="curtain-theme-bar" id="curtain-theme-bar" aria-label="Choose Colour Theme"></div>
   </div>
 
   <!-- ==================== 3D INTERACTIVE PALACE HERO ==================== -->
@@ -1165,43 +1225,24 @@
           <p class="section-sub" data-i18n="schedule.sub">All timings follow Indian Standard Time (IST)</p>
         </div>
 
-        <!-- Mobile-First Interactive Lifafa (Tap 1-by-1 to Pop Out Cards) -->
-        <div class="lifafa-stage reveal" id="lifafa-stage">
-          <div class="lifafa-envelope" id="lifafa-envelope" role="button" tabindex="0" aria-label="Tap to pull next invitation card">
-            <div class="lifafa-flap"></div>
-            <p style="font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); margin-top: 0.85rem;" data-i18n="lifafa.eyebrow">
-              Royal Invitation Lifafa
-            </p>
-            <div class="lifafa-peek-stack" id="lifafa-peek-stack"></div>
-            <p class="font-serif" style="font-size: 1.35rem; color: var(--gold-pale); font-weight: 600;" id="lifafa-status-text">
-              Tap to Pull Out Your First Card
-            </p>
-            <p style="font-size: 0.76rem; color: rgba(250,245,236,0.78); margin-top: 0.2rem;" id="lifafa-counter-text">
-              0 of 3 Occasions Revealed
-            </p>
+        <!-- Looping 3D Stacked Card Deck (Tap Card to Pop Next on Loop) -->
+        <div class="card-deck-wrap reveal">
+          <div class="card-deck-stage" id="card-deck-stage"></div>
+          <div class="deck-nav-row">
+            <button type="button" id="deck-prev-btn" class="deck-arrow-btn" aria-label="Previous Occasion">‹</button>
+            <span class="deck-counter" id="deck-counter">1 / 3</span>
+            <button type="button" id="deck-next-btn" class="deck-arrow-btn" aria-label="Next Occasion">›</button>
           </div>
-          <div class="lifafa-controls">
-            <button type="button" id="lifafa-next-btn" class="btn-primary" data-i18n="lifafa.nextBtn">Pull Next Card ✦</button>
-            <button type="button" id="lifafa-all-btn" class="btn-outline" data-i18n="lifafa.allBtn">Reveal All</button>
-          </div>
+          <p style="text-align: center; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--charcoal-muted); margin-top: 0.6rem;" data-i18n="deck.hint">
+            Tap card to pop next occasion · Loops continuously
+          </p>
         </div>
 
-        <div id="day1-banner" class="day-banner reveal">
-          <span class="day-pill" data-i18n="schedule.day1Pill">Day 01</span>
-          <h3 class="day-title" data-i18n="schedule.day1Date">Sunday, 14 February 2027</h3>
-          <span class="day-line"></span>
-        </div>
-        <div id="day1-events" class="events-list"></div>
-
-        <div id="day2-banner" class="day-banner reveal">
-          <span class="day-pill" data-i18n="schedule.day2Pill">Day 02</span>
-          <div>
-            <h3 class="day-title" data-i18n="schedule.day2Date">Monday, 15 February 2027</h3>
-            <p style="font-size: 0.84rem; color: var(--gold-dark); font-weight: 600;" id="day2-tithi">Samvat 2083, Maha Sud-9</p>
-          </div>
-          <span class="day-line"></span>
-        </div>
-        <div id="day2-events" class="events-list"></div>
+        <div id="day1-banner" style="display:none;"></div>
+        <div id="day1-events" style="display:none;"></div>
+        <div id="day2-banner" style="display:none;"></div>
+        <div id="day2-events" style="display:none;"></div>
+        <span id="day2-tithi" style="display:none;"></span>
       </div>
     </section>
 
@@ -1767,9 +1808,8 @@
           'tester.desc': 'Generate dedicated /en/slug or /gu/slug invitation links for any guest.',
           'tester.copied': 'Personalized link copied to clipboard!', 'music.on': 'Music On', 'music.off': 'Music Off',
           'lifafa.eyebrow': 'Royal Invitation Lifafa',
-          'lifafa.nextBtn': 'Pull Next Card ✦',
-          'lifafa.allBtn': 'Reveal All',
-          'theme.btn': 'Themes (5)',
+          'deck.hint': 'Tap card to pop next occasion · Loops continuously',
+          'theme.btn': 'Themes (7)',
           'theme.title': 'Compare Colour Themes',
           'theme.desc': 'Tap any palette below to preview it live.',
           'scope.solo': 'A Personal Invitation · Exclusively for You',
@@ -1816,9 +1856,8 @@
           'tester.desc': 'દરેક મહેમાન માટે અલગ /en/slug અથવા /gu/slug લિંક બનાવો.',
           'tester.copied': 'ખાસ આમંત્રણ લિંક કોપી થઈ ગઈ!', 'music.on': 'સંગીત ચાલુ', 'music.off': 'સંગીત બંધ',
           'lifafa.eyebrow': 'શાહી આમંત્રણ લિફાફો',
-          'lifafa.nextBtn': 'આગળનું કાર્ડ કાઢો ✦',
-          'lifafa.allBtn': 'બધા કાર્ડ જુઓ',
-          'theme.btn': 'રંગો (૫)',
+          'deck.hint': 'આગળનો પ્રસંગ જોવા કાર્ડ પર ટચ કરો',
+          'theme.btn': 'રંગો (૭)',
           'theme.title': 'રંગોની પસંદગી કરો',
           'theme.desc': 'લાઈવ જોવા માટે નીચેનો કોઈપણ રંગ પસંદ કરો.',
           'scope.solo': 'ખાસ વ્યક્તિગત આમંત્રણ · માત્ર આપના માટે',
@@ -1834,7 +1873,7 @@
     let currentGuestSlug = '';
     let activeGuestData = WEDDING_DATA.guests._default;
     let selectedRsvpEvents = new Set();
-    let revealedCount = 0;
+    let activeDeckIdx = 0;
     let burstParticles = [];
     const activeDioramas = [];
 
@@ -1883,7 +1922,7 @@
     function startDioramaLoop() {
       let tick = 0;
       function frame() {
-        tick += 0.03;
+        tick += 0.016;
         activeDioramas.forEach(({ canvas, scene }) => {
           const rect = canvas.getBoundingClientRect();
           if (rect.width === 0) return;
@@ -1920,13 +1959,13 @@
       ctx.strokeStyle = 'rgba(232, 202, 130, 0.35)';
       ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(w, groundY); ctx.stroke();
 
-      // Moving procession offset
-      const progress = ((tick * 28) % (w + 260)) - 130;
+      // Moving procession offset (graceful pace)
+      const progress = ((tick * 16) % (w + 260)) - 130;
 
       // Dhol players ahead
       for (let d = 0; d < 2; d++) {
         const px = progress + 70 + d * 42;
-        const bounce = Math.abs(Math.sin(tick * 5 + d)) * 6;
+        const bounce = Math.abs(Math.sin(tick * 3.2 + d)) * 5;
         ctx.fillStyle = '#E8CA82';
         ctx.beginPath(); ctx.arc(px, groundY - 34 - bounce, 5, 0, Math.PI * 2); ctx.fill(); // head
         ctx.fillStyle = '#C8A252';
@@ -1942,7 +1981,7 @@
 
       // Decorated White Horse (Ghodi) + Groom + Royal Chhatri Umbrella
       const gx = progress;
-      const gallop = Math.sin(tick * 6) * 3;
+      const gallop = Math.sin(tick * 3.5) * 2.5;
       ctx.save();
       ctx.translate(gx, groundY + gallop * 0.4);
       // Horse body & legs
@@ -1971,7 +2010,7 @@
       // Dancing Baraatis behind
       for (let b = 0; b < 3; b++) {
         const bx = progress - 55 - b * 32;
-        const dance = Math.abs(Math.sin(tick * 6 + b * 1.3)) * 8;
+        const dance = Math.abs(Math.sin(tick * 3.4 + b * 1.3)) * 6.5;
         ctx.fillStyle = b % 2 === 0 ? '#E88A24' : '#E8CA82';
         ctx.beginPath(); ctx.arc(bx, groundY - 32 - dance, 4.5, 0, Math.PI * 2); ctx.fill();
         ctx.fillRect(bx - 4, groundY - 26 - dance, 8, 14);
@@ -2040,11 +2079,11 @@
       // 5 Dancers spinning in a 3D ellipse
       const colors = ['#E88A24', '#E8CA82', '#F5B041', '#D9534F', '#F7EAC8'];
       for (let i = 0; i < 5; i++) {
-        const angle = tick * 1.4 + (i * Math.PI * 2) / 5;
+        const angle = tick * 0.8 + (i * Math.PI * 2) / 5;
         const dx = cx + Math.cos(angle) * 88;
         const dy = cy + Math.sin(angle) * 16;
         const scale = 0.8 + 0.25 * Math.sin(angle);
-        const hop = Math.abs(Math.sin(tick * 5 + i)) * 6;
+        const hop = Math.abs(Math.sin(tick * 2.8 + i)) * 5;
 
         ctx.save();
         ctx.translate(dx, dy - hop);
@@ -2373,52 +2412,49 @@
       document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
     }
 
-    function updateLifafaUI(total) {
-      const peekStack = document.getElementById('lifafa-peek-stack');
-      const statusText = document.getElementById('lifafa-status-text');
-      const counterText = document.getElementById('lifafa-counter-text');
-      const nextBtn = document.getElementById('lifafa-next-btn');
-      const allBtn = document.getElementById('lifafa-all-btn');
+    function updateDeckPositions() {
+      const stage = document.getElementById('card-deck-stage');
+      if (!stage) return;
+      const cards = Array.from(stage.querySelectorAll('.deck-card'));
+      const total = cards.length;
+      if (total === 0) return;
 
-      peekStack.innerHTML = '';
-      for (let i = 0; i < total; i++) {
-        const p = document.createElement('div');
-        p.className = `lifafa-peek-card ${i < revealedCount ? 'popped' : ''}`;
-        peekStack.appendChild(p);
-      }
-
-      if (revealedCount === 0) {
-        statusText.textContent = currentLang === 'gu' ? 'પહેલું કાર્ડ કાઢવા લિફાફા પર ટચ કરો' : 'Tap Lifafa to Pop Your First Card';
-      } else if (revealedCount < total) {
-        statusText.textContent = currentLang === 'gu' ? 'આગળનું કાર્ડ કાઢવા ફરી ટચ કરો' : 'Tap Again for the Next Occasion';
-      } else {
-        statusText.textContent = currentLang === 'gu' ? 'આપના બધા આમંત્રણ કાર્ડ ખુલી ગયા છે ✦' : 'All Your Invited Occasions Revealed ✦';
-      }
-
-      counterText.textContent = currentLang === 'gu'
-        ? `${total} માંથી ${revealedCount} પ્રસંગો ખુલ્યા`
-        : `${revealedCount} of ${total} Occasions Revealed`;
-
-      const done = revealedCount >= total;
-      nextBtn.style.display = done ? 'none' : 'inline-flex';
-      allBtn.style.display = done ? 'none' : 'inline-flex';
+      cards.forEach((card, i) => {
+        const offset = (i - activeDeckIdx + total) % total;
+        card.classList.remove('is-top', 'is-next-1', 'is-next-2', 'is-back', 'popping-off');
+        if (offset === 0) card.classList.add('is-top');
+        else if (offset === 1) card.classList.add('is-next-1');
+        else if (offset === 2) card.classList.add('is-next-2');
+        else card.classList.add('is-back');
+      });
+      document.getElementById('deck-counter').textContent = `${activeDeckIdx + 1} / ${total}`;
     }
 
-    function renderEvents(animateLastOnly = false) {
-      const d1 = document.getElementById('day1-events'), d2 = document.getElementById('day2-events');
-      const d1Banner = document.getElementById('day1-banner'), d2Banner = document.getElementById('day2-banner');
-      d1.innerHTML = ''; d2.innerHTML = ''; activeDioramas.length = 0;
+    function stepDeck(delta) {
+      const stage = document.getElementById('card-deck-stage');
+      const cards = Array.from(stage.querySelectorAll('.deck-card'));
+      const total = cards.length;
+      if (total <= 1) return;
+      const currentTop = cards[activeDeckIdx];
+      if (currentTop) currentTop.classList.add('popping-off');
+      setTimeout(() => {
+        activeDeckIdx = (activeDeckIdx + delta + total) % total;
+        updateDeckPositions();
+      }, 170);
+    }
+
+    function renderEvents() {
+      const stage = document.getElementById('card-deck-stage');
+      if (!stage) return;
+      stage.innerHTML = '';
+      activeDioramas.length = 0;
 
       const invitedEvents = getInvitedEventsList();
-      const visibleEvents = invitedEvents.slice(0, revealedCount);
-      updateLifafaUI(invitedEvents.length);
+      if (activeDeckIdx >= invitedEvents.length) activeDeckIdx = 0;
 
-      let d1Count = 0, d2Count = 0;
-
-      visibleEvents.forEach((ev, idx) => {
+      invitedEvents.forEach((ev) => {
         const card = document.createElement('article');
-        const isNewest = animateLastOnly && idx === visibleEvents.length - 1;
-        card.className = `event-card luxury-card reveal visible ${isNewest ? 'pop-animate' : ''}`;
+        card.className = 'deck-card luxury-card';
         const gCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
           `${ev.name.en} — ${WEDDING_DATA.couple.en.displayName} (${WEDDING_DATA.couple.hashtag})`
         )}&dates=${toCalUTC(ev.startISO)}/${toCalUTC(ev.endISO)}&details=${encodeURIComponent(ev.description.en)}&location=${encodeURIComponent(`${ev.venue.en}, ${ev.address.en}`)}`;
@@ -2429,10 +2465,12 @@
           : `<span class="badge-pending">${t('event.mapPending')}</span>`;
         const destPendingBadge = ev.destinationMapPending ? `<span class="badge-pending">${t('event.destPending')}</span>` : '';
 
+        const dayLabel = ev.day === 1 ? t('schedule.day1Date') : t('schedule.day2Date');
+
         card.innerHTML = `
           <div class="event-diorama">
             <canvas class="event-scene-canvas"></canvas>
-            <span class="event-diorama-tag">${ev.sceneTag[currentLang]}</span>
+            <span class="event-diorama-tag">${ev.sceneTag[currentLang]} · ${dayLabel}</span>
           </div>
           <div class="event-card-body">
             <div class="event-top">
@@ -2464,23 +2502,15 @@
 
         const toggleBtn = card.querySelector('.toggle-cal-btn');
         const dropdown = card.querySelector('.cal-dropdown');
-        toggleBtn.addEventListener('click', () => dropdown.classList.toggle('open'));
-        card.querySelectorAll('.ics-dl-btn').forEach((btn) => btn.addEventListener('click', () => downloadICS(ev)));
+        toggleBtn.addEventListener('click', (e) => { e.stopPropagation(); dropdown.classList.toggle('open'); });
+        card.querySelectorAll('.ics-dl-btn').forEach((btn) => btn.addEventListener('click', (e) => { e.stopPropagation(); downloadICS(ev); }));
+        card.querySelectorAll('a').forEach((a) => a.addEventListener('click', (e) => e.stopPropagation()));
 
-        card.addEventListener('pointermove', (e) => {
-          if (e.pointerType !== 'mouse') return;
-          const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `perspective(1000px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
-        });
-        card.addEventListener('pointerleave', () => { card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)'; });
-
-        if (ev.day === 1) { d1.appendChild(card); d1Count++; } else { d2.appendChild(card); d2Count++; }
+        card.addEventListener('click', () => stepDeck(1));
+        stage.appendChild(card);
       });
 
-      d1Banner.style.display = d1Count > 0 ? 'flex' : 'none'; d1.style.display = d1Count > 0 ? 'flex' : 'none';
-      d2Banner.style.display = d2Count > 0 ? 'flex' : 'none'; d2.style.display = d2Count > 0 ? 'flex' : 'none';
+      updateDeckPositions();
     }
 
     function renderVenues() {
@@ -2713,8 +2743,12 @@
       document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
       function openCurtain() {
-        document.getElementById('curtain-overlay').classList.add('opened');
-        document.body.classList.remove('locked');
+        const overlay = document.getElementById('curtain-overlay');
+        overlay.classList.add('opened');
+        triggerBlessingBurst(document.getElementById('wax-seal-open'));
+        setTimeout(() => {
+          document.body.classList.remove('locked');
+        }, 1250);
         startMusic();
       }
       document.getElementById('wax-seal-open').addEventListener('click', openCurtain);
@@ -2755,22 +2789,9 @@
       document.getElementById('tester-copy-en').addEventListener('click', () => copyRouteLink('en'));
       document.getElementById('tester-copy-gu').addEventListener('click', () => copyRouteLink('gu'));
 
-      // Lifafa 1-by-1 Card Popping Interactions
-      function popNextCard() {
-        const total = getInvitedEventsList().length;
-        if (revealedCount < total) {
-          revealedCount++;
-          triggerBlessingBurst(document.getElementById('lifafa-envelope'));
-          renderEvents(true);
-        }
-      }
-      document.getElementById('lifafa-envelope').addEventListener('click', popNextCard);
-      document.getElementById('lifafa-next-btn').addEventListener('click', popNextCard);
-      document.getElementById('lifafa-all-btn').addEventListener('click', () => {
-        revealedCount = getInvitedEventsList().length;
-        triggerBlessingBurst(document.getElementById('lifafa-envelope'));
-        renderEvents(false);
-      });
+      // Looping Stacked Card Deck Navigation
+      document.getElementById('deck-prev-btn').addEventListener('click', () => stepDeck(-1));
+      document.getElementById('deck-next-btn').addEventListener('click', () => stepDeck(1));
 
       // Theme Comparison Studio (7 Live Colour Combos — Available on Curtain & Main Page)
       const themePanel = document.getElementById('theme-studio-panel');
