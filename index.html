@@ -770,6 +770,109 @@
     .rsvp-success.show { display: block; animation: fadeScaleIn 0.55s ease; }
     @keyframes fadeScaleIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
 
+    /* Subtle Indirect Solo / Family Invitation Scope Banner */
+    .scope-banner-pill {
+      display: flex; align-items: center; justify-content: center; gap: 0.55rem;
+      padding: 0.78rem 1.15rem; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(200, 162, 82, 0.14), rgba(94, 17, 35, 0.05));
+      border: 1px solid var(--border-gold);
+      color: var(--maroon); font-size: 0.84rem; font-weight: 600; text-align: center;
+    }
+
+    /* Mobile-First Interactive Lifafa (Envelope) 1-by-1 Card-Popping Deck */
+    .lifafa-stage {
+      max-width: 440px;
+      margin: 0 auto 2.5rem;
+      text-align: center;
+      perspective: 1200px;
+    }
+    .lifafa-envelope {
+      position: relative;
+      width: 100%;
+      padding: 1.8rem 1.25rem 1.45rem;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 20%, var(--maroon-soft), var(--maroon-deep));
+      border: 1.5px solid rgba(232, 202, 130, 0.65);
+      box-shadow: 0 22px 46px -14px rgba(36, 4, 12, 0.48), inset 0 0 0 6px rgba(232, 202, 130, 0.08);
+      color: var(--ivory);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+    }
+    .lifafa-envelope:active { transform: scale(0.97); }
+    .lifafa-flap {
+      position: absolute; top: 0; left: 0; right: 0; height: 54px;
+      background: linear-gradient(180deg, rgba(232, 202, 130, 0.18), transparent);
+      border-bottom: 1.5px dashed rgba(232, 202, 130, 0.42);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      pointer-events: none;
+    }
+    .lifafa-peek-stack {
+      display: flex; justify-content: center; align-items: flex-end; gap: 0.35rem;
+      margin: 0.65rem auto 0.9rem; height: 34px;
+    }
+    .lifafa-peek-card {
+      width: 56px; height: 26px; border-radius: 7px 7px 0 0;
+      background: linear-gradient(135deg, var(--gold-pale), var(--gold));
+      border: 1px solid var(--maroon-deep);
+      box-shadow: 0 -3px 8px rgba(0,0,0,0.25);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .lifafa-peek-card.popped {
+      transform: translateY(-18px) scale(0.85);
+      opacity: 0.22;
+    }
+    .lifafa-controls {
+      display: flex; align-items: center; justify-content: center; gap: 0.65rem;
+      margin-top: 0.9rem; flex-wrap: wrap;
+    }
+    @keyframes popOutFromLifafa {
+      0% { opacity: 0; transform: perspective(900px) translateY(-48px) scale(0.86) rotateX(18deg); }
+      65% { opacity: 1; transform: perspective(900px) translateY(6px) scale(1.02) rotateX(-3deg); }
+      100% { opacity: 1; transform: perspective(900px) translateY(0) scale(1) rotateX(0deg); }
+    }
+    .event-card.pop-animate {
+      animation: popOutFromLifafa 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Live Colour Theme Studio Switcher */
+    #theme-studio-btn {
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.62rem 0.95rem;
+    }
+    #theme-studio-btn:hover { transform: translateX(-50%) translateY(-2px); }
+    #theme-studio-panel {
+      position: fixed;
+      bottom: 4.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 66;
+      width: min(360px, calc(100vw - 1.5rem));
+      background: var(--ivory-card);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 1.1rem;
+      box-shadow: 0 20px 46px rgba(24, 4, 12, 0.32);
+      display: none;
+    }
+    #theme-studio-panel.open { display: block; animation: fadeScaleIn 0.22s ease; }
+    .theme-option-grid { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.65rem; }
+    .theme-opt-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.6rem 0.85rem; border-radius: 12px;
+      border: 1px solid var(--border-gold); background: var(--ivory);
+      color: var(--charcoal); font-size: 0.8rem; font-weight: 600;
+      transition: all 0.2s ease; text-align: left;
+    }
+    .theme-opt-btn.active {
+      border-color: var(--maroon);
+      background: rgba(200, 162, 82, 0.16);
+      box-shadow: 0 4px 12px rgba(58, 8, 20, 0.12);
+    }
+    .theme-swatches { display: flex; gap: 0.25rem; }
+    .theme-swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.18); }
+
     .btn-whatsapp {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
       padding: 0.88rem 1.6rem; border-radius: var(--radius-pill); background: #1F7A4C; color: #FFFFFF;
@@ -1032,6 +1135,27 @@
           <p class="section-sub" data-i18n="schedule.sub">All timings follow Indian Standard Time (IST)</p>
         </div>
 
+        <!-- Mobile-First Interactive Lifafa (Tap 1-by-1 to Pop Out Cards) -->
+        <div class="lifafa-stage reveal" id="lifafa-stage">
+          <div class="lifafa-envelope" id="lifafa-envelope" role="button" tabindex="0" aria-label="Tap to pull next invitation card">
+            <div class="lifafa-flap"></div>
+            <p style="font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); margin-top: 0.85rem;" data-i18n="lifafa.eyebrow">
+              Royal Invitation Lifafa
+            </p>
+            <div class="lifafa-peek-stack" id="lifafa-peek-stack"></div>
+            <p class="font-serif" style="font-size: 1.35rem; color: var(--gold-pale); font-weight: 600;" id="lifafa-status-text">
+              Tap to Pull Out Your First Card
+            </p>
+            <p style="font-size: 0.76rem; color: rgba(250,245,236,0.78); margin-top: 0.2rem;" id="lifafa-counter-text">
+              0 of 3 Occasions Revealed
+            </p>
+          </div>
+          <div class="lifafa-controls">
+            <button type="button" id="lifafa-next-btn" class="btn-primary" data-i18n="lifafa.nextBtn">Pull Next Card ✦</button>
+            <button type="button" id="lifafa-all-btn" class="btn-outline" data-i18n="lifafa.allBtn">Reveal All</button>
+          </div>
+        </div>
+
         <div id="day1-banner" class="day-banner reveal">
           <span class="day-pill" data-i18n="schedule.day1Pill">Day 01</span>
           <h3 class="day-title" data-i18n="schedule.day1Date">Sunday, 14 February 2027</h3>
@@ -1111,14 +1235,12 @@
               <div id="rsvp-occasion-cards" class="rsvp-occasion-cards"></div>
             </div>
 
-            <div class="form-group" id="rsvp-guests-wrap">
-              <span class="form-label" data-i18n="rsvp.guestsLabel">Celebrating Together With</span>
-              <div class="party-stepper">
-                <button type="button" id="stepper-minus" class="stepper-btn" aria-label="Decrease">−</button>
-                <span id="stepper-display" class="stepper-val">2 Members</span>
-                <button type="button" id="stepper-plus" class="stepper-btn" aria-label="Increase">+</button>
+            <div class="form-group" id="rsvp-scope-wrap">
+              <div class="scope-banner-pill" id="rsvp-scope-banner">
+                <span>✦</span>
+                <span id="rsvp-scope-text">Warmly Invited · With Family</span>
               </div>
-              <input type="hidden" id="rsvp-guests" value="2" />
+              <input type="hidden" id="rsvp-guests" value="1" />
             </div>
 
             <div class="form-group">
@@ -1190,6 +1312,11 @@
     <span data-i18n="tester.toggle">Guest Link</span>
   </button>
 
+  <button id="theme-studio-btn" class="floating-btn" aria-label="Compare Colour Themes">
+    <span>🎨</span>
+    <span data-i18n="theme.btn">Themes (5)</span>
+  </button>
+
   <button id="music-toggle" class="floating-btn" aria-label="Toggle Ambient Music">
     <span id="sound-wave" class="sound-wave" aria-hidden="true">
       <span class="sound-bar b1"></span><span class="sound-bar b2"></span>
@@ -1215,11 +1342,58 @@
     <p id="tester-feedback" style="font-size: 0.73rem; color: #1F7A4C; font-weight: 600; margin-top: 0.55rem; display: none;" data-i18n="tester.copied">Link copied to clipboard!</p>
   </div>
 
+  <div id="theme-studio-panel" role="dialog" aria-label="Theme Comparison Studio">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <strong class="font-serif" style="font-size: 1.3rem; color: var(--maroon);" data-i18n="theme.title">Compare Colour Themes</strong>
+      <button id="theme-studio-close" style="color: var(--charcoal-muted); font-size: 1.25rem; padding: 0 0.3rem;" aria-label="Close">&times;</button>
+    </div>
+    <p style="font-size: 0.74rem; color: var(--charcoal-muted); margin-top: 0.2rem;" data-i18n="theme.desc">Tap any palette below to preview it live.</p>
+    <div id="theme-option-grid" class="theme-option-grid"></div>
+  </div>
+
   <!-- =========================================================================
        MASTER JSON CONFIGURATION & 3D CULTURAL ANIMATION ENGINE
        ========================================================================= -->
   <script>
     const WEDDING_DATA = {
+      activeThemeId: 'maroon',
+      themes: {
+        maroon: {
+          label: 'Royal Maroon & Gold',
+          maroonDeep: '#3A0814', maroon: '#5E1123', maroonSoft: '#7D1B32',
+          ivory: '#FAF5EC', ivoryWarm: '#F2E8D9', ivoryCard: '#FFFDF8',
+          gold: '#C8A252', goldLight: '#E8CA82', goldPale: '#F7EAC8', goldDark: '#946F26',
+          charcoal: '#241418',
+        },
+        purple: {
+          label: 'Imperial Purple & Gold',
+          maroonDeep: '#210733', maroon: '#421261', maroonSoft: '#60218A',
+          ivory: '#FAF6FC', ivoryWarm: '#EFE5F5', ivoryCard: '#FFFDFC',
+          gold: '#D4AF37', goldLight: '#F3D97E', goldPale: '#FBF0C4', goldDark: '#9A7818',
+          charcoal: '#21122B',
+        },
+        daylight: {
+          label: 'Daylight Floral & Multi-Colour',
+          maroonDeep: '#7A2E3A', maroon: '#B24552', maroonSoft: '#D16B5A',
+          ivory: '#FFFBF5', ivoryWarm: '#F7EFE3', ivoryCard: '#FFFFFF',
+          gold: '#D48C46', goldLight: '#F5B971', goldPale: '#FFE8CC', goldDark: '#A35E24',
+          charcoal: '#2E1F22',
+        },
+        emerald: {
+          label: 'Emerald Palace & Rose Gold',
+          maroonDeep: '#072922', maroon: '#0E473B', maroonSoft: '#196656',
+          ivory: '#F5FAF7', ivoryWarm: '#E6F2EC', ivoryCard: '#FCFFFD',
+          gold: '#C98E76', goldLight: '#E8B6A2', goldPale: '#F9E1D7', goldDark: '#965F4A',
+          charcoal: '#122621',
+        },
+        marigold: {
+          label: 'Sunset Haldi & Marigold',
+          maroonDeep: '#4F0F2B', maroon: '#851D44', maroonSoft: '#B84B18',
+          ivory: '#FFFDF4', ivoryWarm: '#FAF0D7', ivoryCard: '#FFFFFA',
+          gold: '#E3971E', goldLight: '#FFD166', goldPale: '#FFF0B8', goldDark: '#AD6B0A',
+          charcoal: '#2B1810',
+        },
+      },
       theme: {
         maroonDeep: '#3A0814',
         maroon: '#5E1123',
@@ -1548,6 +1722,14 @@
           'tester.toggle': 'Guest Link', 'tester.title': 'Guest Link Generator',
           'tester.desc': 'Generate dedicated /en/slug or /gu/slug invitation links for any guest.',
           'tester.copied': 'Personalized link copied to clipboard!', 'music.on': 'Music On', 'music.off': 'Music Off',
+          'lifafa.eyebrow': 'Royal Invitation Lifafa',
+          'lifafa.nextBtn': 'Pull Next Card ✦',
+          'lifafa.allBtn': 'Reveal All',
+          'theme.btn': 'Themes (5)',
+          'theme.title': 'Compare Colour Themes',
+          'theme.desc': 'Tap any palette below to preview it live.',
+          'scope.solo': 'A Personal Invitation · Exclusively for You',
+          'scope.family': 'Warmly Invited · Together with Your Family',
         },
         gu: {
           'nav.families': 'પરિવાર', 'nav.schedule': 'પ્રસંગો', 'nav.venues': 'સ્થળો', 'nav.rsvp': 'પ્રતિસાદ',
@@ -1589,6 +1771,14 @@
           'tester.toggle': 'મહેમાન લિંક', 'tester.title': 'મહેમાન લિંક બનાવો',
           'tester.desc': 'દરેક મહેમાન માટે અલગ /en/slug અથવા /gu/slug લિંક બનાવો.',
           'tester.copied': 'ખાસ આમંત્રણ લિંક કોપી થઈ ગઈ!', 'music.on': 'સંગીત ચાલુ', 'music.off': 'સંગીત બંધ',
+          'lifafa.eyebrow': 'શાહી આમંત્રણ લિફાફો',
+          'lifafa.nextBtn': 'આગળનું કાર્ડ કાઢો ✦',
+          'lifafa.allBtn': 'બધા કાર્ડ જુઓ',
+          'theme.btn': 'રંગો (૫)',
+          'theme.title': 'રંગોની પસંદગી કરો',
+          'theme.desc': 'લાઈવ જોવા માટે નીચેનો કોઈપણ રંગ પસંદ કરો.',
+          'scope.solo': 'ખાસ વ્યક્તિગત આમંત્રણ · માત્ર આપના માટે',
+          'scope.family': 'સપરિવાર સ્નેહભર્યું આમંત્રણ · આપના પરિવાર સહ',
         },
       },
     };
@@ -1600,7 +1790,7 @@
     let currentGuestSlug = '';
     let activeGuestData = WEDDING_DATA.guests._default;
     let selectedRsvpEvents = new Set();
-    let partySize = 2;
+    let revealedCount = 0;
     let burstParticles = [];
     const activeDioramas = [];
 
@@ -1894,8 +2084,9 @@
     // =========================================================================
     // 2. THEME, ASSETS, HERO 3D TILT & PETALS
     // =========================================================================
-    function applyThemeAndAssets() {
-      const th = WEDDING_DATA.theme;
+    function applyThemeById(themeId) {
+      const th = WEDDING_DATA.themes[themeId] || WEDDING_DATA.themes.maroon;
+      WEDDING_DATA.activeThemeId = themeId;
       const root = document.documentElement.style;
       root.setProperty('--maroon-deep', th.maroonDeep);
       root.setProperty('--maroon', th.maroon);
@@ -1908,6 +2099,14 @@
       root.setProperty('--gold-pale', th.goldPale);
       root.setProperty('--gold-dark', th.goldDark);
       root.setProperty('--charcoal', th.charcoal);
+
+      document.querySelectorAll('.theme-opt-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.themeId === themeId);
+      });
+    }
+
+    function applyThemeAndAssets() {
+      applyThemeById(WEDDING_DATA.activeThemeId || 'maroon');
 
       const { monogram, hashtag } = WEDDING_DATA.couple;
       document.getElementById('nav-monogram').textContent = monogram;
@@ -2053,8 +2252,7 @@
       currentGuestSlug = resolved.slug;
       activeGuestData = resolved.data;
       selectedRsvpEvents = new Set(getInvitedEventsList().map((e) => e.id));
-      partySize = activeGuestData.inviteScope === 'solo' ? 1 : 2;
-      document.getElementById('rsvp-guests').value = String(partySize);
+      revealedCount = 0;
       renderGuestGreeting();
 
       const rsvpName = document.getElementById('rsvp-name');
@@ -2131,17 +2329,52 @@
       document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
     }
 
-    function renderEvents() {
+    function updateLifafaUI(total) {
+      const peekStack = document.getElementById('lifafa-peek-stack');
+      const statusText = document.getElementById('lifafa-status-text');
+      const counterText = document.getElementById('lifafa-counter-text');
+      const nextBtn = document.getElementById('lifafa-next-btn');
+      const allBtn = document.getElementById('lifafa-all-btn');
+
+      peekStack.innerHTML = '';
+      for (let i = 0; i < total; i++) {
+        const p = document.createElement('div');
+        p.className = `lifafa-peek-card ${i < revealedCount ? 'popped' : ''}`;
+        peekStack.appendChild(p);
+      }
+
+      if (revealedCount === 0) {
+        statusText.textContent = currentLang === 'gu' ? 'પહેલું કાર્ડ કાઢવા લિફાફા પર ટચ કરો' : 'Tap Lifafa to Pop Your First Card';
+      } else if (revealedCount < total) {
+        statusText.textContent = currentLang === 'gu' ? 'આગળનું કાર્ડ કાઢવા ફરી ટચ કરો' : 'Tap Again for the Next Occasion';
+      } else {
+        statusText.textContent = currentLang === 'gu' ? 'આપના બધા આમંત્રણ કાર્ડ ખુલી ગયા છે ✦' : 'All Your Invited Occasions Revealed ✦';
+      }
+
+      counterText.textContent = currentLang === 'gu'
+        ? `${total} માંથી ${revealedCount} પ્રસંગો ખુલ્યા`
+        : `${revealedCount} of ${total} Occasions Revealed`;
+
+      const done = revealedCount >= total;
+      nextBtn.style.display = done ? 'none' : 'inline-flex';
+      allBtn.style.display = done ? 'none' : 'inline-flex';
+    }
+
+    function renderEvents(animateLastOnly = false) {
       const d1 = document.getElementById('day1-events'), d2 = document.getElementById('day2-events');
       const d1Banner = document.getElementById('day1-banner'), d2Banner = document.getElementById('day2-banner');
       d1.innerHTML = ''; d2.innerHTML = ''; activeDioramas.length = 0;
 
       const invitedEvents = getInvitedEventsList();
+      const visibleEvents = invitedEvents.slice(0, revealedCount);
+      updateLifafaUI(invitedEvents.length);
+
       let d1Count = 0, d2Count = 0;
 
-      invitedEvents.forEach((ev) => {
+      visibleEvents.forEach((ev, idx) => {
         const card = document.createElement('article');
-        card.className = 'event-card luxury-card reveal visible';
+        const isNewest = animateLastOnly && idx === visibleEvents.length - 1;
+        card.className = `event-card luxury-card reveal visible ${isNewest ? 'pop-animate' : ''}`;
         const gCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
           `${ev.name.en} — ${WEDDING_DATA.couple.en.displayName} (${WEDDING_DATA.couple.hashtag})`
         )}&dates=${toCalUTC(ev.startISO)}/${toCalUTC(ev.endISO)}&details=${encodeURIComponent(ev.description.en)}&location=${encodeURIComponent(`${ev.venue.en}, ${ev.address.en}`)}`;
@@ -2241,20 +2474,14 @@
       });
     }
 
-    function updateStepperDisplay() {
-      const unit = partySize === 1 ? t('rsvp.memberSingular') : t('rsvp.memberPlural');
-      document.getElementById('stepper-display').textContent = `${partySize} ${unit}`;
-      document.getElementById('rsvp-guests').value = String(partySize);
-    }
-
     function renderRSVPControls() {
       document.getElementById('rsvp-name').placeholder = t('rsvp.namePlaceholder');
       document.getElementById('rsvp-wishes').placeholder = t('rsvp.wishesPlaceholder');
       const isAccept = document.querySelector('input[name="attendance"]:checked').value === 'accept';
       const isFamily = activeGuestData.inviteScope === 'family';
       document.getElementById('rsvp-events-wrap').style.display = isAccept ? 'block' : 'none';
-      document.getElementById('rsvp-guests-wrap').style.display = isAccept && isFamily ? 'block' : 'none';
-      updateStepperDisplay();
+      document.getElementById('rsvp-scope-wrap').style.display = isAccept ? 'block' : 'none';
+      document.getElementById('rsvp-scope-text').textContent = isFamily ? t('scope.family') : t('scope.solo');
 
       const cardsWrap = document.getElementById('rsvp-occasion-cards');
       cardsWrap.innerHTML = '';
@@ -2379,8 +2606,6 @@
     function initRSVP() {
       const form = document.getElementById('rsvp-form'), successBox = document.getElementById('rsvp-success'), nameInput = document.getElementById('rsvp-name');
       nameInput.addEventListener('input', () => { nameInput.dataset.userEdited = '1'; });
-      document.getElementById('stepper-minus').addEventListener('click', () => { if (partySize > 1) { partySize--; updateStepperDisplay(); } });
-      document.getElementById('stepper-plus').addEventListener('click', () => { if (partySize < 12) { partySize++; updateStepperDisplay(); } });
       document.querySelectorAll('input[name="attendance"]').forEach((r) => r.addEventListener('change', () => renderRSVPControls()));
 
       form.addEventListener('submit', (e) => {
@@ -2388,19 +2613,19 @@
         const isAccept = document.querySelector('input[name="attendance"]:checked').value === 'accept';
         const data = {
           name: nameInput.value.trim(), attendance: isAccept ? 'accept' : 'decline',
-          guests: String(partySize), events: Array.from(selectedRsvpEvents), wishes: document.getElementById('rsvp-wishes').value.trim(),
+          inviteScope: activeGuestData.inviteScope,
+          events: Array.from(selectedRsvpEvents), wishes: document.getElementById('rsvp-wishes').value.trim(),
         };
-        const partyText = activeGuestData.inviteScope === 'family' ? ` (${data.guests} ${Number(data.guests) === 1 ? 'member' : 'members'})` : '';
+        const scopeLabel = activeGuestData.inviteScope === 'family' ? ' (With Family)' : '';
         const msg = currentLang === 'gu'
           ? (isAccept ? `પ્રિય ${data.name}, આપ જયેશ અને મિત્તલના લગ્નોત્સવમાં પધારવાના છો તે જાણીને અમને અત્યંત આનંદ થયો!` : `પ્રિય ${data.name}, આપના પ્રતિસાદ બદલ આભાર. ઉત્સવમાં આપની ખોટ ચોક્કસ વર્તાશે!`)
-          : (isAccept ? `Dear ${data.name}, we are thrilled to welcome you${partyText} to celebrate Jayesh & Mittal's wedding!` : `Dear ${data.name}, thank you for letting us know. We will miss your presence at the celebrations!`);
+          : (isAccept ? `Dear ${data.name}, we are thrilled to welcome you${scopeLabel} to celebrate Jayesh & Mittal's wedding!` : `Dear ${data.name}, thank you for letting us know. We will miss your presence at the celebrations!`);
         document.getElementById('rsvp-summary').textContent = data.wishes ? `${msg} ${currentLang === 'gu' ? 'આપના આશીર્વાદ સ્નેહપૂર્વક પ્રાપ્ત થયા.' : 'Your blessings have been received with love.'}` : msg;
 
         const selectedNames = data.events.map((id) => { const f = WEDDING_DATA.events.find((ev) => ev.id === id); return f ? f.name.en : id; }).join(', ');
         const waText = [
           `Hello ${WEDDING_DATA.rsvpConfig.contactName.en},`, `RSVP for Jayesh & Mittal's Wedding (#JayMit):`,
-          `• Name: ${data.name}`, `• Response: ${isAccept ? 'Joyfully accepts' : 'Regretfully declines'}`,
-          isAccept && activeGuestData.inviteScope === 'family' ? `• Celebrating With: ${data.guests}` : null,
+          `• Name: ${data.name}`, `• Response: ${isAccept ? 'Joyfully accepts' : 'Regretfully declines'}${isAccept ? scopeLabel : ''}`,
           isAccept && selectedNames ? `• Occasions: ${selectedNames}` : null,
           data.wishes ? `• Wishes: ${data.wishes}` : null,
         ].filter(Boolean).join('\n');
@@ -2485,6 +2710,43 @@
       }
       document.getElementById('tester-copy-en').addEventListener('click', () => copyRouteLink('en'));
       document.getElementById('tester-copy-gu').addEventListener('click', () => copyRouteLink('gu'));
+
+      // Lifafa 1-by-1 Card Popping Interactions
+      function popNextCard() {
+        const total = getInvitedEventsList().length;
+        if (revealedCount < total) {
+          revealedCount++;
+          renderEvents(true);
+        }
+      }
+      document.getElementById('lifafa-envelope').addEventListener('click', popNextCard);
+      document.getElementById('lifafa-next-btn').addEventListener('click', popNextCard);
+      document.getElementById('lifafa-all-btn').addEventListener('click', () => {
+        revealedCount = getInvitedEventsList().length;
+        renderEvents(false);
+      });
+
+      // Theme Comparison Studio (5 Live Colour Combos)
+      const themePanel = document.getElementById('theme-studio-panel');
+      const themeGrid = document.getElementById('theme-option-grid');
+      Object.entries(WEDDING_DATA.themes).forEach(([id, th]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `theme-opt-btn ${id === WEDDING_DATA.activeThemeId ? 'active' : ''}`;
+        btn.dataset.themeId = id;
+        btn.innerHTML = `
+          <span>${th.label}</span>
+          <span class="theme-swatches">
+            <span class="theme-swatch" style="background:${th.maroon}"></span>
+            <span class="theme-swatch" style="background:${th.gold}"></span>
+            <span class="theme-swatch" style="background:${th.ivory}"></span>
+          </span>
+        `;
+        btn.addEventListener('click', () => applyThemeById(id));
+        themeGrid.appendChild(btn);
+      });
+      document.getElementById('theme-studio-btn').addEventListener('click', () => themePanel.classList.toggle('open'));
+      document.getElementById('theme-studio-close').addEventListener('click', () => themePanel.classList.remove('open'));
     });
   </script>
 </body>
