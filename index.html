@@ -184,17 +184,39 @@
     .curtain-content {
       position: relative; z-index: 2; text-align: center; color: var(--ivory);
       padding: 2.3rem 1.75rem; max-width: 470px; width: 92%;
-      border-radius: 24px;
-      background: radial-gradient(circle at center, rgba(58, 8, 20, 0.85) 0%, rgba(28, 3, 10, 0.96) 100%);
-      border: 1px solid rgba(232, 202, 130, 0.5);
-      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72), inset 0 0 0 6px rgba(232, 202, 130, 0.08);
+      border-radius: 180px 180px 26px 26px;
+      background: radial-gradient(circle at 50% 25%, var(--maroon) 0%, var(--maroon-deep) 92%);
+      border: 1.5px solid rgba(232, 202, 130, 0.58);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72), inset 0 0 0 7px rgba(232, 202, 130, 0.1);
       backdrop-filter: blur(10px);
       transform-style: preserve-3d;
+      animation: curtainPopIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       transition: opacity 0.6s ease, transform 0.75s ease;
+    }
+    @keyframes curtainPopIn {
+      0% { opacity: 0; transform: perspective(1200px) translateY(38px) scale(0.78) rotateX(14deg); }
+      65% { opacity: 1; transform: perspective(1200px) translateY(-6px) scale(1.03) rotateX(-2deg); }
+      100% { opacity: 1; transform: perspective(1200px) translateY(0) scale(1) rotateX(0deg); }
     }
     #curtain-overlay.opened .curtain-content {
       opacity: 0;
-      transform: translateZ(120px) scale(1.08);
+      transform: translateZ(140px) scale(1.1);
+    }
+    .curtain-theme-bar {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.45rem;
+      margin-top: 1.15rem; padding-top: 0.85rem;
+      border-top: 1px solid rgba(232, 202, 130, 0.25);
+    }
+    .curtain-theme-dot {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .curtain-theme-dot:hover, .curtain-theme-dot.active {
+      transform: scale(1.22);
+      border-color: var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(232, 202, 130, 0.35);
     }
 
     .curtain-mandala-bg {
@@ -669,6 +691,12 @@
       height: 162px;
       cursor: pointer;
     }
+    .rsvp-flip-scene:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      max-width: 340px;
+      width: 100%;
+      justify-self: center;
+    }
     .rsvp-flip-card {
       position: relative;
       width: 100%;
@@ -1005,6 +1033,8 @@
       <button id="curtain-pill-open" class="open-cta-pill">
         <span data-i18n="curtain.openBtn">Break Seal &amp; Open Doors</span>
       </button>
+
+      <div class="curtain-theme-bar" id="curtain-theme-bar" aria-label="Choose Colour Theme"></div>
     </div>
   </div>
 
@@ -1365,6 +1395,13 @@
           gold: '#C8A252', goldLight: '#E8CA82', goldPale: '#F7EAC8', goldDark: '#946F26',
           charcoal: '#241418',
         },
+        sunrise: {
+          label: 'Sunrise Morning & Dawn Gold',
+          maroonDeep: '#782B1E', maroon: '#B84A32', maroonSoft: '#DE6E4B',
+          ivory: '#FFF8F0', ivoryWarm: '#FFEBD6', ivoryCard: '#FFFCF8',
+          gold: '#E59A38', goldLight: '#FFC971', goldPale: '#FFF0C2', goldDark: '#A86214',
+          charcoal: '#2E1A14',
+        },
         purple: {
           label: 'Imperial Purple & Gold',
           maroonDeep: '#210733', maroon: '#421261', maroonSoft: '#60218A',
@@ -1378,6 +1415,13 @@
           ivory: '#FFFBF5', ivoryWarm: '#F7EFE3', ivoryCard: '#FFFFFF',
           gold: '#D48C46', goldLight: '#F5B971', goldPale: '#FFE8CC', goldDark: '#A35E24',
           charcoal: '#2E1F22',
+        },
+        peacock: {
+          label: 'Royal Peacock Blue & Gold',
+          maroonDeep: '#0B1E3D', maroon: '#153A6E', maroonSoft: '#22569E',
+          ivory: '#F5F8FC', ivoryWarm: '#E6EEF8', ivoryCard: '#FCFDFE',
+          gold: '#D4A847', goldLight: '#F2CE74', goldPale: '#FAECC2', goldDark: '#99721D',
+          charcoal: '#101D33',
         },
         emerald: {
           label: 'Emerald Palace & Rose Gold',
@@ -2716,6 +2760,7 @@
         const total = getInvitedEventsList().length;
         if (revealedCount < total) {
           revealedCount++;
+          triggerBlessingBurst(document.getElementById('lifafa-envelope'));
           renderEvents(true);
         }
       }
@@ -2723,12 +2768,17 @@
       document.getElementById('lifafa-next-btn').addEventListener('click', popNextCard);
       document.getElementById('lifafa-all-btn').addEventListener('click', () => {
         revealedCount = getInvitedEventsList().length;
+        triggerBlessingBurst(document.getElementById('lifafa-envelope'));
         renderEvents(false);
       });
 
-      // Theme Comparison Studio (5 Live Colour Combos)
+      // Theme Comparison Studio (7 Live Colour Combos — Available on Curtain & Main Page)
       const themePanel = document.getElementById('theme-studio-panel');
       const themeGrid = document.getElementById('theme-option-grid');
+      const curtainThemeBar = document.getElementById('curtain-theme-bar');
+      document.getElementById('theme-studio-btn').querySelector('[data-i18n]').textContent =
+        currentLang === 'gu' ? `રંગો (${Object.keys(WEDDING_DATA.themes).length})` : `Themes (${Object.keys(WEDDING_DATA.themes).length})`;
+
       Object.entries(WEDDING_DATA.themes).forEach(([id, th]) => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -2742,8 +2792,24 @@
             <span class="theme-swatch" style="background:${th.ivory}"></span>
           </span>
         `;
-        btn.addEventListener('click', () => applyThemeById(id));
+        btn.addEventListener('click', () => {
+          applyThemeById(id);
+          document.querySelectorAll('.curtain-theme-dot').forEach((d) => d.classList.toggle('active', d.dataset.themeId === id));
+        });
         themeGrid.appendChild(btn);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = `curtain-theme-dot ${id === WEDDING_DATA.activeThemeId ? 'active' : ''}`;
+        dot.dataset.themeId = id;
+        dot.title = th.label;
+        dot.setAttribute('aria-label', th.label);
+        dot.style.background = `linear-gradient(135deg, ${th.maroon} 50%, ${th.gold} 50%)`;
+        dot.addEventListener('click', () => {
+          applyThemeById(id);
+          document.querySelectorAll('.curtain-theme-dot').forEach((d) => d.classList.toggle('active', d.dataset.themeId === id));
+        });
+        curtainThemeBar.appendChild(dot);
       });
       document.getElementById('theme-studio-btn').addEventListener('click', () => themePanel.classList.toggle('open'));
       document.getElementById('theme-studio-close').addEventListener('click', () => themePanel.classList.remove('open'));

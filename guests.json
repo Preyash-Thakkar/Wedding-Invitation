@@ -98,5 +98,45 @@
       "gu": "“પરંપરા, સંગીત અને આનંદથી ભરેલા આ બે અવિસ્મરણીય દિવસોમાં અમારી સાથે જોડાઓ.”"
     },
     "invitedEvents": ["wedding-feast", "raas-garba", "hast-melap"]
+  },
+  "kiran-desai": {
+    "inviteScope": "solo",
+    "greeting": {
+      "en": "Dearest Kiran,",
+      "gu": "પ્રિય કિરણ,"
+    },
+    "subline": {
+      "en": "Your presence at our wedding celebrations will make the evening truly memorable.",
+      "gu": "આપની સ્નેહભરી ઉપસ્થિતિ અમારા ઉત્સવની શોભા વધારશે."
+    },
+    "badge": {
+      "en": "Close Friend",
+      "gu": "પ્રિય મિત્ર"
+    },
+    "personalNote": {
+      "en": "“Kiran, come celebrate with us under the Garba lights and bless our big day!”",
+      "gu": "“કિરણ, રાસ ગરબા અને હસ્ત મેળાપમાં અમારી સાથે જોડાવા હાર્દિક આમંત્રણ છે!”"
+    },
+    "invitedEvents": ["raas-garba", "hast-melap"]
+  },
+  "ankit-joshi": {
+    "inviteScope": "family",
+    "greeting": {
+      "en": "Dearest Ankitbhai Joshi,",
+      "gu": "સ્નેહી શ્રી અંકિતભાઈ જોશી,"
+    },
+    "subline": {
+      "en": "We warmly invite you together with your family to share in our joy.",
+      "gu": "આપ અને આપના પરિવારને આ શુભ અવસરે પધારવા સ્નેહભર્યું આમંત્રણ છે."
+    },
+    "badge": {
+      "en": "Family & Friends",
+      "gu": "સ્નેહી પરિવાર"
+    },
+    "personalNote": {
+      "en": "“We eagerly await your blessings and presence across all our celebrations.”",
+      "gu": "“આપના આશીર્વાદ અને ઉપસ્થિતિ માટે અમે આતુર છીએ.”"
+    },
+    "invitedEvents": "all"
   }
 }
