@@ -1,0 +1,102 @@
+{
+  "_default": {
+    "inviteScope": "family",
+    "greeting": {
+      "en": "Dearest Family & Friends,",
+      "gu": "સ્નેહી શ્રી પરિવારજનો અને મિત્રો,"
+    },
+    "subline": {
+      "en": "We warmly await the joy of celebrating together with you and your family.",
+      "gu": "આપ સૌ પરિવારજનોની સ્નેહભરી ઉપસ્થિતિથી અમારો આનંદ બમણો થશે."
+    },
+    "badge": {
+      "en": "Cordial Invitation",
+      "gu": "સ્નેહભર્યું આમંત્રણ"
+    },
+    "personalNote": {
+      "en": "“Your presence and blessings mean the world to us as we begin our forever together.”",
+      "gu": "“અમારા નવા જીવનની શુભ શરૂઆતમાં આપની ઉપસ્થિતિ અને આશીર્વાદ અમારા માટે અમૂલ્ય છે.”"
+    },
+    "invitedEvents": "all"
+  },
+  "preyash": {
+    "inviteScope": "solo",
+    "greeting": {
+      "en": "Dearest Preyash,",
+      "gu": "પ્રિય પ્રેયશ,"
+    },
+    "subline": {
+      "en": "We would be truly delighted by your gracious presence.",
+      "gu": "આપની સ્નેહભરી ઉપસ્થિતિ અમને અત્યંત આનંદ આપશે."
+    },
+    "badge": {
+      "en": "Special Friend",
+      "gu": "ખાસ મિત્ર"
+    },
+    "personalNote": {
+      "en": "“Preyash, the celebrations wouldn’t be the same without you—can’t wait to see you on the Garba floor!”",
+      "gu": "“પ્રેયશ, આપની હાજરી વિના આ ઉત્સવ અધૂરો છે—રાસ ગરબામાં સાથે ધૂમ મચાવવાની આતુરતાથી રાહ જોઈએ છીએ!”"
+    },
+    "invitedEvents": ["wedding-feast", "raas-garba", "hast-melap"]
+  },
+  "ramesh-patel": {
+    "inviteScope": "family",
+    "greeting": {
+      "en": "Respected Rameshbhai Patel,",
+      "gu": "આદરણીય શ્રી રમેશભાઈ પટેલ,"
+    },
+    "subline": {
+      "en": "It will be our honour to welcome you together with your family.",
+      "gu": "આપના સમગ્ર પરિવારનું સ્નેહભર્યું સ્વાગત કરવું અમારા માટે સૌભાગ્યની વાત રહેશે."
+    },
+    "badge": {
+      "en": "Honoured Elder",
+      "gu": "આદરણીય વડીલ"
+    },
+    "personalNote": {
+      "en": "“We warmly seek your blessings as Jayesh & Mittal embark on this sacred journey.”",
+      "gu": "“જયેશ અને મિત્તલના આ શુભ પ્રસંગે આપના આશીર્વાદ માટે હાર્દિક વિનંતી છે.”"
+    },
+    "invitedEvents": "all"
+  },
+  "suresh-shah": {
+    "inviteScope": "family",
+    "greeting": {
+      "en": "Dearest Sureshbhai Shah,",
+      "gu": "સ્નેહી શ્રી સુરેશભાઈ શાહ,"
+    },
+    "subline": {
+      "en": "We look forward to celebrating these joyous days with you and your loved ones.",
+      "gu": "આપ અને આપના પરિવાર સાથે આ શુભ પ્રસંગોની ઉજવણી કરવા અમે આતુર છીએ."
+    },
+    "badge": {
+      "en": "Cherished Guest",
+      "gu": "માનનીય અતિથિ"
+    },
+    "personalNote": {
+      "en": "“Looking forward to welcoming you with warmth, joy, and festivities in Ahmedabad.”",
+      "gu": "“અમદાવાદમાં આપનું ઉષ્માભર્યું સ્વાગત કરવા અમે આતુર છીએ.”"
+    },
+    "invitedEvents": ["ganesh-sthapana", "hast-melap"]
+  },
+  "mehta-family": {
+    "inviteScope": "family",
+    "greeting": {
+      "en": "Dearest Mehta Family,",
+      "gu": "સ્નેહી શ્રી મહેતા પરિવાર,"
+    },
+    "subline": {
+      "en": "Come celebrate with us—every moment feels brighter with your family around.",
+      "gu": "આપ સૌની હાજરીથી અમારા આ શુભ પ્રસંગની શોભા વધુ ખીલી ઉઠશે."
+    },
+    "badge": {
+      "en": "Beloved Family Friends",
+      "gu": "પ્રિય સ્નેહીજન"
+    },
+    "personalNote": {
+      "en": "“Join us for two unforgettable days of traditions, music, and joyous togetherness.”",
+      "gu": "“પરંપરા, સંગીત અને આનંદથી ભરેલા આ બે અવિસ્મરણીય દિવસોમાં અમારી સાથે જોડાઓ.”"
+    },
+    "invitedEvents": ["wedding-feast", "raas-garba", "hast-melap"]
+  }
+}

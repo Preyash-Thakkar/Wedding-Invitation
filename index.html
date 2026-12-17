@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jayesh &amp; Mitali | #JayMit — 3D Royal Wedding Invitation</title>
-  <meta name="description" content="Together with their loving families, Jayesh & Mitali invite you to celebrate their wedding on 14–15 February 2027 in Ahmedabad, Gujarat." />
+  <title>Jayesh &amp; Mittal | #JayMit — 3D Royal Wedding Invitation</title>
+  <meta name="description" content="Together with their loving families, Jayesh & Mittal invite you to celebrate their wedding on 14–15 February 2027 in Ahmedabad, Gujarat." />
 
   <!-- Open Graph / WhatsApp Preview Metadata -->
-  <meta property="og:title" content="Jayesh &amp; Mitali | #JayMit — Wedding Invitation" />
+  <meta property="og:title" content="Jayesh &amp; Mittal | #JayMit — Wedding Invitation" />
   <meta property="og:description" content="14–15 February 2027 · Ahmedabad, Gujarat · Together with their loving families, join us for the celebrations." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="" />
@@ -656,27 +656,103 @@
       box-shadow: 0 6px 18px rgba(58, 8, 20, 0.22);
     }
 
-    .rsvp-occasion-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.85rem; }
-    .rsvp-occ-card {
-      position: relative; display: flex; flex-direction: column; justify-content: space-between;
-      padding: 1rem 1.05rem; border-radius: 14px; border: 1.5px solid var(--border-gold);
-      background: var(--ivory); cursor: pointer; transition: all 0.24s ease; text-align: left;
+    /* =========================================================================
+       TRUE 3D FLIPPING GOLD-FOIL INVITATION PASSES IN RSVP (NO CHECKBOXES!)
+       ========================================================================= */
+    .rsvp-occasion-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.1rem;
     }
-    .rsvp-occ-card:hover { border-color: var(--gold); transform: translateY(-2px); }
-    .rsvp-occ-card.selected {
-      background: linear-gradient(135deg, rgba(94, 17, 35, 0.06), rgba(200, 162, 82, 0.14));
-      border-color: var(--maroon); box-shadow: 0 8px 22px -8px rgba(58, 8, 20, 0.22);
+    .rsvp-flip-scene {
+      perspective: 1100px;
+      height: 162px;
+      cursor: pointer;
     }
-    .rsvp-occ-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.6rem; }
-    .rsvp-occ-check {
-      width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; border: 1.5px solid var(--gold);
-      display: flex; align-items: center; justify-content: center; color: transparent; transition: all 0.2s ease;
+    .rsvp-flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .rsvp-occ-card.selected .rsvp-occ-check { background: var(--maroon); border-color: var(--maroon); color: var(--gold-pale); }
-    .rsvp-occ-title { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 600; color: var(--maroon); line-height: 1.25; }
-    .rsvp-occ-meta { font-size: 0.74rem; color: var(--charcoal-muted); margin-top: 0.45rem; }
-    .rsvp-occ-status { display: inline-block; margin-top: 0.55rem; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-dark); }
-    .rsvp-occ-card.selected .rsvp-occ-status { color: var(--maroon); }
+    .rsvp-flip-scene:hover .rsvp-flip-card:not(.flipped) {
+      transform: rotateY(10deg) rotateX(4deg);
+    }
+    .rsvp-flip-card.flipped {
+      transform: rotateY(180deg);
+    }
+    .rsvp-flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      overflow: hidden;
+    }
+    .rsvp-flip-front {
+      background: radial-gradient(circle at top right, var(--maroon-soft), var(--maroon-deep));
+      border: 1.5px solid rgba(232, 202, 130, 0.55);
+      color: var(--ivory);
+      box-shadow: 0 14px 30px -10px rgba(36, 4, 12, 0.42);
+    }
+    .rsvp-flip-front::after {
+      content: '';
+      position: absolute; inset: 6px;
+      border: 1px dashed rgba(232, 202, 130, 0.32);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+    .rsvp-flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, #FFF3CE 0%, #E8CA82 48%, #C8A252 100%);
+      border: 1.5px solid var(--maroon);
+      color: var(--maroon-deep);
+      box-shadow: 0 18px 36px -10px rgba(200, 162, 82, 0.45);
+    }
+    .rsvp-flip-back::after {
+      content: '';
+      position: absolute; inset: 6px;
+      border: 1.5px solid rgba(58, 8, 20, 0.28);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+    .rsvp-pass-tag {
+      display: inline-block;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .rsvp-pass-title {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-top: 0.2rem;
+    }
+    .rsvp-pass-meta {
+      font-size: 0.74rem;
+      opacity: 0.82;
+      margin-top: 0.35rem;
+    }
+    .rsvp-pass-cue {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding-top: 0.45rem;
+      border-top: 1px solid rgba(232, 202, 130, 0.25);
+    }
+    .rsvp-flip-back .rsvp-pass-cue {
+      border-top-color: rgba(58, 8, 20, 0.2);
+    }
 
     .party-stepper {
       display: inline-flex; align-items: center; gap: 1rem; padding: 0.45rem 0.65rem;
@@ -818,7 +894,7 @@
         </span>
       </button>
 
-      <h1 id="curtain-couple-title" class="font-serif gold-foil" style="font-size: 1.85rem; font-weight: 700;">Jayesh &amp; Mitali</h1>
+      <h1 id="curtain-couple-title" class="font-serif gold-foil" style="font-size: 1.85rem; font-weight: 700;">Jayesh &amp; Mittal</h1>
       <p id="curtain-date-line" class="font-serif" style="font-size: 1.08rem; font-style: italic; color: var(--gold-pale); margin: 0.2rem 0 0.9rem;">
         14 – 15 February 2027 · Ahmedabad
       </p>
@@ -868,7 +944,7 @@
           <p style="font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-pale); opacity: 0.86;" data-i18n="hero.together">
             Together with their loving families
           </p>
-          <h1 id="hero-couple-primary" class="couple-display-main gold-foil">Jayesh &amp; Mitali</h1>
+          <h1 id="hero-couple-primary" class="couple-display-main gold-foil">Jayesh &amp; Mittal</h1>
           <p id="hero-quote" class="hero-quote">“Two hearts, two families, one beautiful beginning.”</p>
         </div>
 
@@ -1047,7 +1123,7 @@
 
             <div class="form-group">
               <label for="rsvp-wishes" class="form-label" data-i18n="rsvp.wishesLabel">Wishes &amp; Blessings</label>
-              <textarea id="rsvp-wishes" rows="3" class="form-textarea" placeholder="Write your blessings for Jayesh & Mitali..."></textarea>
+              <textarea id="rsvp-wishes" rows="3" class="form-textarea" placeholder="Write your blessings for Jayesh & Mittal..."></textarea>
             </div>
 
             <button type="submit" class="btn-primary" style="width: 100%; padding: 0.98rem; font-size: 0.82rem;" data-i18n="rsvp.submitBtn">
@@ -1093,7 +1169,7 @@
           </p>
           <p style="font-size: 0.96rem; color: var(--charcoal-muted); margin-top: 0.65rem;">
             <span data-i18n="closing.withLove">With Love,</span><br />
-            <strong style="color: var(--maroon);" data-i18n="closing.family">Jayesh, Mitali &amp; Family</strong>
+            <strong style="color: var(--maroon);" data-i18n="closing.family">Jayesh, Mittal &amp; Family</strong>
           </p>
         </div>
       </div>
@@ -1160,7 +1236,7 @@
       assets: { monogramImage: null, couplePhoto: null, audioUrl: null, ogBannerUrl: '' },
       couple: {
         en: {
-          displayName: 'Jayesh & Mitali',
+          displayName: 'Jayesh & Mittal',
           quote: '“Two hearts, two families, one beautiful beginning.”',
           celebrationDates: '14 – 15 February 2027',
           weddingDay: 'Monday, 15 Feb 2027',
@@ -1169,7 +1245,7 @@
           curtainDate: '14 – 15 February 2027 · Ahmedabad',
         },
         gu: {
-          displayName: 'ચિ. જયેશ સંગ ચિ. મિતાલી',
+          displayName: 'ચિ. જયેશ સંગ ચિ. મિત્તલ',
           quote: '“બે હૃદય, બે પરિવાર, એક સુંદર નવી શરૂઆત.”',
           celebrationDates: '૧૪ – ૧૫ ફેબ્રુઆરી ૨૦૨૭',
           weddingDay: 'સોમવાર, ૧૫ ફેબ્રુઆરી ૨૦૨૭',
@@ -1195,7 +1271,7 @@
         },
         bride: {
           role: { en: 'The Bride', gu: 'વધૂ' },
-          name: { en: 'Mitali Jayeshbhai Makwana', gu: 'ચિ. મિતાલી જયેશભાઈ મકવાણા' },
+          name: { en: 'Mittal Jayeshbhai Makwana', gu: 'ચિ. મિત્તલ જયેશભાઈ મકવાણા' },
           relationPrefix: { en: 'Daughter of', gu: 'સુપુત્રી' },
           parents: {
             en: ['Jayeshbhai Somabhai Makwana', '& Jayshreeben Jayeshbhai Makwana'],
@@ -1249,8 +1325,8 @@
           },
           badge: { en: 'Honoured Elder', gu: 'આદરણીય વડીલ' },
           personalNote: {
-            en: '“We warmly seek your blessings as Jayesh & Mitali embark on this sacred journey.”',
-            gu: '“જયેશ અને મિતાલીના આ શુભ પ્રસંગે આપના આશીર્વાદ માટે હાર્દિક વિનંતી છે.”',
+            en: '“We warmly seek your blessings as Jayesh & Mittal embark on this sacred journey.”',
+            gu: '“જયેશ અને મિત્તલના આ શુભ પ્રસંગે આપના આશીર્વાદ માટે હાર્દિક વિનંતી છે.”',
           },
           invitedEvents: 'all',
         },
@@ -1387,8 +1463,8 @@
             gu: 'ન્યુ ઇન્ડિયા કોલોની, નિકોલ, અમદાવાદ, ગુજરાત.',
           },
           description: {
-            en: 'Witness the sacred union of Jayesh and Mitali as they begin their lifelong journey together.',
-            gu: 'મંત્રોચ્ચાર અને અગ્નિની સાક્ષીએ જયેશ અને મિતાલીના પવિત્ર હસ્ત મેળાપ.',
+            en: 'Witness the sacred union of Jayesh and Mittal as they begin their lifelong journey together.',
+            gu: 'મંત્રોચ્ચાર અને અગ્નિની સાક્ષીએ જયેશ અને મિત્તલના પવિત્ર હસ્ત મેળાપ.',
           },
           attire: { en: 'Wedding Finest · Saree or Silk Kurta', gu: 'માંગલિક વસ્ત્રો · સાડી / સિલ્ક કુર્તા' },
           mapUrl: null,
@@ -1463,12 +1539,12 @@
           'rsvp.eventsLabel': 'Your Invited Occasions (Tap Cards to Select)',
           'rsvp.attendingStatus': 'Attending ✓', 'rsvp.notAttendingStatus': 'Tap to Attend',
           'rsvp.guestsLabel': 'Celebrating Together With', 'rsvp.memberSingular': 'Member', 'rsvp.memberPlural': 'Members',
-          'rsvp.wishesLabel': 'Wishes & Blessings', 'rsvp.wishesPlaceholder': 'Write your blessings for Jayesh & Mitali...',
+          'rsvp.wishesLabel': 'Wishes & Blessings', 'rsvp.wishesPlaceholder': 'Write your blessings for Jayesh & Mittal...',
           'rsvp.submitBtn': 'Confirm RSVP', 'rsvp.successTitle': 'Thank You for Responding!',
           'rsvp.waBtn': 'Send RSVP via WhatsApp', 'rsvp.editBtn': 'Edit Response',
           'contact.eyebrow': 'For Any Assistance', 'contact.call': 'Call Now', 'contact.wa': 'WhatsApp',
           'closing.quote': 'We can’t wait to celebrate with you.', 'closing.withLove': 'With Love,',
-          'closing.family': 'Jayesh, Mitali & Family', 'footer.note': 'All times in IST · Crafted with love ♡',
+          'closing.family': 'Jayesh, Mittal & Family', 'footer.note': 'All times in IST · Crafted with love ♡',
           'tester.toggle': 'Guest Link', 'tester.title': 'Guest Link Generator',
           'tester.desc': 'Generate dedicated /en/slug or /gu/slug invitation links for any guest.',
           'tester.copied': 'Personalized link copied to clipboard!', 'music.on': 'Music On', 'music.off': 'Music Off',
@@ -1504,12 +1580,12 @@
           'rsvp.eventsLabel': 'આપના માટેના શુભ પ્રસંગો (પસંદ કરવા ટચ કરો)',
           'rsvp.attendingStatus': 'પધારીશું ✓', 'rsvp.notAttendingStatus': 'પસંદ કરવા ટચ કરો',
           'rsvp.guestsLabel': 'સાથે પધારનાર પરિવારના સભ્યો', 'rsvp.memberSingular': 'સભ્ય', 'rsvp.memberPlural': 'સભ્યો',
-          'rsvp.wishesLabel': 'નવદંપતી માટે શુભેચ્છા / આશીર્વાદ', 'rsvp.wishesPlaceholder': 'જયેશ અને મિતાલી માટે આપની શુભેચ્છા લખો...',
+          'rsvp.wishesLabel': 'નવદંપતી માટે શુભેચ્છા / આશીર્વાદ', 'rsvp.wishesPlaceholder': 'જયેશ અને મિત્તલ માટે આપની શુભેચ્છા લખો...',
           'rsvp.submitBtn': 'પ્રતિસાદ મોકલો', 'rsvp.successTitle': 'આપના પ્રતિસાદ બદલ આભાર!',
           'rsvp.waBtn': 'WhatsApp દ્વારા મોકલો', 'rsvp.editBtn': 'પ્રતિસાદ બદલો',
           'contact.eyebrow': 'વધુ માહિતી માટે સંપર્ક', 'contact.call': 'કોલ કરો', 'contact.wa': 'WhatsApp',
           'closing.quote': 'આપની સાથે આ આનંદની ઉજવણી કરવા અમે આતુર છીએ.', 'closing.withLove': 'સ્નેહ સહ,',
-          'closing.family': 'જયેશ, મિતાલી અને સમગ્ર પરિવાર', 'footer.note': 'બધા સમય IST મુજબ · પ્રેમથી નિર્મિત ♡',
+          'closing.family': 'જયેશ, મિત્તલ અને સમગ્ર પરિવાર', 'footer.note': 'બધા સમય IST મુજબ · પ્રેમથી નિર્મિત ♡',
           'tester.toggle': 'મહેમાન લિંક', 'tester.title': 'મહેમાન લિંક બનાવો',
           'tester.desc': 'દરેક મહેમાન માટે અલગ /en/slug અથવા /gu/slug લિંક બનાવો.',
           'tester.copied': 'ખાસ આમંત્રણ લિંક કોપી થઈ ગઈ!', 'music.on': 'સંગીત ચાલુ', 'music.off': 'સંગીત બંધ',
@@ -2184,23 +2260,43 @@
       cardsWrap.innerHTML = '';
       getInvitedEventsList().forEach((ev) => {
         const isSelected = selectedRsvpEvents.has(ev.id);
-        const card = document.createElement('button');
-        card.type = 'button'; card.className = `rsvp-occ-card ${isSelected ? 'selected' : ''}`;
-        card.innerHTML = `
-          <div>
-            <div class="rsvp-occ-top">
-              <span class="rsvp-occ-title ${currentLang === 'gu' ? 'font-guj' : ''}">${ev.name[currentLang]}</span>
-              <span class="rsvp-occ-check">✓</span>
+        const scene = document.createElement('button');
+        scene.type = 'button';
+        scene.className = 'rsvp-flip-scene';
+        scene.setAttribute('aria-pressed', String(isSelected));
+        scene.innerHTML = `
+          <div class="rsvp-flip-card ${isSelected ? 'flipped' : ''}">
+            <div class="rsvp-flip-face rsvp-flip-front">
+              <div>
+                <span class="rsvp-pass-tag">${ev.sceneTag[currentLang]}</span>
+                <div class="rsvp-pass-title ${currentLang === 'gu' ? 'font-guj' : ''}">${ev.name[currentLang]}</div>
+                <p class="rsvp-pass-meta">${ev.timeLabel[currentLang]} · ${ev.venue[currentLang]}</p>
+              </div>
+              <div class="rsvp-pass-cue">${t('rsvp.notAttendingStatus')}</div>
             </div>
-            <p class="rsvp-occ-meta">${ev.timeLabel[currentLang]} · ${ev.venue[currentLang]}</p>
+            <div class="rsvp-flip-face rsvp-flip-back">
+              <div>
+                <span class="rsvp-pass-tag">✦ ${t('rsvp.attendingStatus')}</span>
+                <div class="rsvp-pass-title ${currentLang === 'gu' ? 'font-guj' : ''}">${ev.name[currentLang]}</div>
+                <p class="rsvp-pass-meta">${ev.timeLabel[currentLang]} · ${ev.venue[currentLang]}</p>
+              </div>
+              <div class="rsvp-pass-cue">${currentLang === 'gu' ? 'પધારવા માટે સ્થાન આરક્ષિત' : 'VIP Pass Confirmed · Tap to Flip'}</div>
+            </div>
           </div>
-          <span class="rsvp-occ-status">${isSelected ? t('rsvp.attendingStatus') : t('rsvp.notAttendingStatus')}</span>
         `;
-        card.addEventListener('click', () => {
-          if (selectedRsvpEvents.has(ev.id)) selectedRsvpEvents.delete(ev.id); else selectedRsvpEvents.add(ev.id);
-          renderRSVPControls();
+        scene.addEventListener('click', () => {
+          const cardEl = scene.querySelector('.rsvp-flip-card');
+          if (selectedRsvpEvents.has(ev.id)) {
+            selectedRsvpEvents.delete(ev.id);
+            cardEl.classList.remove('flipped');
+            scene.setAttribute('aria-pressed', 'false');
+          } else {
+            selectedRsvpEvents.add(ev.id);
+            cardEl.classList.add('flipped');
+            scene.setAttribute('aria-pressed', 'true');
+          }
         });
-        cardsWrap.appendChild(card);
+        cardsWrap.appendChild(scene);
       });
     }
 
@@ -2296,13 +2392,13 @@
         };
         const partyText = activeGuestData.inviteScope === 'family' ? ` (${data.guests} ${Number(data.guests) === 1 ? 'member' : 'members'})` : '';
         const msg = currentLang === 'gu'
-          ? (isAccept ? `પ્રિય ${data.name}, આપ જયેશ અને મિતાલીના લગ્નોત્સવમાં પધારવાના છો તે જાણીને અમને અત્યંત આનંદ થયો!` : `પ્રિય ${data.name}, આપના પ્રતિસાદ બદલ આભાર. ઉત્સવમાં આપની ખોટ ચોક્કસ વર્તાશે!`)
-          : (isAccept ? `Dear ${data.name}, we are thrilled to welcome you${partyText} to celebrate Jayesh & Mitali's wedding!` : `Dear ${data.name}, thank you for letting us know. We will miss your presence at the celebrations!`);
+          ? (isAccept ? `પ્રિય ${data.name}, આપ જયેશ અને મિત્તલના લગ્નોત્સવમાં પધારવાના છો તે જાણીને અમને અત્યંત આનંદ થયો!` : `પ્રિય ${data.name}, આપના પ્રતિસાદ બદલ આભાર. ઉત્સવમાં આપની ખોટ ચોક્કસ વર્તાશે!`)
+          : (isAccept ? `Dear ${data.name}, we are thrilled to welcome you${partyText} to celebrate Jayesh & Mittal's wedding!` : `Dear ${data.name}, thank you for letting us know. We will miss your presence at the celebrations!`);
         document.getElementById('rsvp-summary').textContent = data.wishes ? `${msg} ${currentLang === 'gu' ? 'આપના આશીર્વાદ સ્નેહપૂર્વક પ્રાપ્ત થયા.' : 'Your blessings have been received with love.'}` : msg;
 
         const selectedNames = data.events.map((id) => { const f = WEDDING_DATA.events.find((ev) => ev.id === id); return f ? f.name.en : id; }).join(', ');
         const waText = [
-          `Hello ${WEDDING_DATA.rsvpConfig.contactName.en},`, `RSVP for Jayesh & Mitali's Wedding (#JayMit):`,
+          `Hello ${WEDDING_DATA.rsvpConfig.contactName.en},`, `RSVP for Jayesh & Mittal's Wedding (#JayMit):`,
           `• Name: ${data.name}`, `• Response: ${isAccept ? 'Joyfully accepts' : 'Regretfully declines'}`,
           isAccept && activeGuestData.inviteScope === 'family' ? `• Celebrating With: ${data.guests}` : null,
           isAccept && selectedNames ? `• Occasions: ${selectedNames}` : null,
@@ -2317,7 +2413,16 @@
       });
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
+      if (window.location.protocol !== 'file:') {
+        try {
+          const res = await fetch('/guests.json', { cache: 'no-store' });
+          if (res.ok) {
+            const externalGuests = await res.json();
+            WEDDING_DATA.guests = { ...WEDDING_DATA.guests, ...externalGuests };
+          }
+        } catch (err) {}
+      }
       applyThemeAndAssets();
       const route = parseRouteFromURL();
       applyGuestPersonalization(route.slug);

@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: jayesh-mitali-wedding
+    name: jayesh-mittal
     runtime: static
     buildCommand: ""
     staticPublishPath: .
