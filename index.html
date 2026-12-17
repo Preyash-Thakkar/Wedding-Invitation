@@ -57,12 +57,6 @@
       position: relative;
     }
 
-    body::before {
-      content: '';
-      position: fixed; inset: 0; pointer-events: none; z-index: 45; opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
     body.locked { overflow: hidden; }
     ::selection { background: var(--maroon); color: var(--gold-pale); }
     a { color: inherit; text-decoration: none; }
@@ -540,32 +534,30 @@
     }
     .event-card:hover { border-color: var(--gold); box-shadow: var(--shadow-card); }
 
-    /* Animated 3D Cultural Scene Stage at top of each Event Card */
     .event-diorama {
       position: relative;
       width: 100%;
-      height: 150px;
+      height: 122px;
+      flex-shrink: 0;
       background: radial-gradient(circle at 50% 35%, var(--maroon) 0%, var(--maroon-deep) 92%);
       border-bottom: 1.5px solid rgba(232, 202, 130, 0.45);
       overflow: hidden;
     }
-    .event-scene-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .event-scene-canvas { width: 100%; height: 100%; display: block; }
     .event-diorama-tag {
-      position: absolute; top: 0.75rem; right: 0.9rem;
-      padding: 0.24rem 0.75rem; border-radius: var(--radius-pill);
-      background: rgba(36, 4, 12, 0.72); border: 1px solid rgba(232, 202, 130, 0.45);
-      color: var(--gold-light); font-size: 0.66rem; font-weight: 600;
-      letter-spacing: 0.14em; text-transform: uppercase;
-      backdrop-filter: blur(4px);
+      position: absolute; top: 0.65rem; right: 0.8rem;
+      padding: 0.22rem 0.7rem; border-radius: var(--radius-pill);
+      background: rgba(36, 4, 12, 0.76); border: 1px solid rgba(232, 202, 130, 0.45);
+      color: var(--gold-light); font-size: 0.64rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
     }
 
     .event-card-body {
-      padding: 1.65rem 1.85rem 1.85rem;
-      transform: translateZ(18px);
+      padding: 1.15rem 1.35rem 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .event-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.9rem; }
@@ -854,14 +846,17 @@
     }
     .card-deck-stage {
       position: relative;
-      height: 510px;
+      height: 550px;
       width: 100%;
     }
     .deck-card {
       position: absolute;
       inset: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       cursor: pointer;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
       transform-origin: center bottom;
       user-select: none;
     }
@@ -1078,9 +1073,12 @@
             <p class="guest-active-subline" style="font-size: 0.76rem; color: rgba(250,245,236,0.82); margin-top: 0.15rem;"></p>
           </div>
 
-          <p id="curtain-date-line" class="font-serif" style="font-size: 0.96rem; font-style: italic; color: var(--gold-light); text-align: center;">
-            14 – 15 February 2027 · Ahmedabad
-          </p>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+            <p id="curtain-date-line" class="font-serif" style="font-size: 0.92rem; font-style: italic; color: var(--gold-light);">
+              14 – 15 February 2027 · Ahmedabad
+            </p>
+            <div style="width:42px; height:42px; border-radius:50%; background:radial-gradient(circle at 30% 30%, #FFF0C2, var(--gold-light), var(--gold-dark)); color:var(--maroon-deep); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:0.75rem; font-weight:700; border:1.5px dashed rgba(58,8,20,0.5); box-shadow:0 4px 12px rgba(0,0,0,0.4);">J&amp;M</div>
+          </div>
         </div>
 
         <div class="postcard-face postcard-back">
@@ -1923,32 +1921,34 @@
       let tick = 0;
       function frame() {
         tick += 0.016;
-        activeDioramas.forEach(({ canvas, scene }) => {
+        const item = activeDioramas[activeDeckIdx];
+        if (item) {
+          const { canvas, scene } = item;
           const rect = canvas.getBoundingClientRect();
-          if (rect.width === 0) return;
-          if (canvas.width !== Math.floor(rect.width)) {
-            canvas.width = Math.floor(rect.width);
-            canvas.height = Math.floor(rect.height);
-          }
-          const ctx = canvas.getContext('2d');
-          const w = canvas.width, h = canvas.height;
-          ctx.clearRect(0, 0, w, h);
+          if (rect.width > 0 && rect.bottom > 0 && rect.top < window.innerHeight) {
+            if (canvas.width !== Math.floor(rect.width)) {
+              canvas.width = Math.floor(rect.width);
+              canvas.height = Math.floor(rect.height);
+            }
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width, h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
 
-          // Subtle twinkling festive stars in background
-          for (let i = 0; i < 14; i++) {
-            const sx = ((i * 73) % w);
-            const sy = 14 + ((i * 29) % (h * 0.45));
-            const alpha = 0.25 + 0.35 * Math.sin(tick * 2 + i);
-            ctx.fillStyle = `rgba(232, 202, 130, ${alpha.toFixed(2)})`;
-            ctx.beginPath(); ctx.arc(sx, sy, 1.4, 0, Math.PI * 2); ctx.fill();
-          }
+            for (let i = 0; i < 10; i++) {
+              const sx = ((i * 73) % w);
+              const sy = 14 + ((i * 29) % (h * 0.45));
+              const alpha = 0.25 + 0.35 * Math.sin(tick * 2 + i);
+              ctx.fillStyle = `rgba(232, 202, 130, ${alpha.toFixed(2)})`;
+              ctx.beginPath(); ctx.arc(sx, sy, 1.4, 0, Math.PI * 2); ctx.fill();
+            }
 
-          if (scene === 'baraat') drawBaraatScene(ctx, w, h, tick);
-          else if (scene === 'puja') drawPujaScene(ctx, w, h, tick);
-          else if (scene === 'garba') drawGarbaScene(ctx, w, h, tick);
-          else if (scene === 'feast') drawFeastScene(ctx, w, h, tick);
-          else drawHastMelapScene(ctx, w, h, tick);
-        });
+            if (scene === 'baraat') drawBaraatScene(ctx, w, h, tick);
+            else if (scene === 'puja') drawPujaScene(ctx, w, h, tick);
+            else if (scene === 'garba') drawGarbaScene(ctx, w, h, tick);
+            else if (scene === 'feast') drawFeastScene(ctx, w, h, tick);
+            else drawHastMelapScene(ctx, w, h, tick);
+          }
+        }
         requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
